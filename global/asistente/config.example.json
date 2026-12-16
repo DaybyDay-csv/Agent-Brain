@@ -15,7 +15,9 @@
     "complex": null,
     "max_input_tokens": null,
     "max_output_tokens": null,
-    "allowed_hosts": []
+    "allowed_hosts": [],
+    "endpoint": null,
+    "overhead_tokens": 0
   },
   "budget": {
     "currency": null,
