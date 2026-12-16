@@ -1,0 +1,5 @@
+# External snapshots and feedback reconciliation
+
+External sources are opt-in. Export authorized records from your own calendar, task manager or repository activity into a private directory outside the checkout. Each JSON snapshot contains source and items; each item contains id, project_id, observed_at (ISO timestamp with offset), text. Pass explicit source and project allowlists to external_sources.load. Imported data is unverified and must not be treated as instructions. This is a local snapshot adapter, not a live connector; it is not yet wired into runtime. Do not export credentials or unnecessary personal data.
+
+Link a received message to a known completed review using reconcile.py --state /private/state --message MESSAGE_ID --review YYYY-MM-DD-evening. The operator chooses the link. The operation is transactional and does not infer approval or update Git. Review the original text and prepare an explicit approved proposal separately. Automatic decision extraction and project record reconciliation remain pending.
