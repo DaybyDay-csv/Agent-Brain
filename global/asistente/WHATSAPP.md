@@ -1,0 +1,5 @@
+# Optional WhatsApp transport
+
+The transport is disabled unless BRAIN_SEND_ENABLED=true and the operator explicitly approves a review ID. Configure BRAIN_WA_PHONE_ID, BRAIN_WA_RECIPIENT, BRAIN_WA_GRAPH_VERSION, BRAIN_WA_TEMPLATE, BRAIN_WA_LANGUAGE and BRAIN_WA_TOKEN privately. Use an opted-in recipient and an approved template with exactly one body parameter (review ID). The prototype sends a notification, not the full report. Run transport.py --state /private/state --review YYYY-MM-DD-morning --approve YYYY-MM-DD-morning. Accepted is not delivered; uncertain sends must be reconciled manually. No automatic retry.
+
+feedback.ingest verifies the raw webhook HMAC, checks sender and destination, deduplicates message IDs and queues text for human review. It does not interpret approvals or modify Git. A public HTTPS webhook with Meta verification challenge, request limits, protected state and delivery-status processing is still required. Do not expose the loopback bridge. No credentials or real messages belong in the public repository. These modules are not connected to n8n or tested against Meta.
