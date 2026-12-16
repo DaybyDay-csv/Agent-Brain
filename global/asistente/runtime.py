@@ -37,13 +37,18 @@ def main():
             path=base+"/"+name+".md"
             sources[path]=read(path)
     catalog=collect(ROOT,sha,entries)
-    report={"review_id":rid,"phase":a.phase,"cutoff":now.isoformat(),"brain_sha":sha,"coverage":"PARTIAL","missing":["external sources","previous reviews"],"sources":list(sources),"session_evidence":list(catalog),"status":"basic","projects":[e["id"] for e in entries if e["status"]=="active"]}
+    previous=[]
+    for (raw,) in db.execute("SELECT report FROM runs WHERE status='finished' AND id<>? ORDER BY id DESC LIMIT 10",(rid,)):
+        if raw:
+            item=json.loads(raw)
+            previous.append({k:item.get(k) for k in ("review_id","cutoff","coverage","status","brain_sha","draft")})
+    report={"review_id":rid,"phase":a.phase,"cutoff":now.isoformat(),"brain_sha":sha,"coverage":"PARTIAL","missing":["external sources","external review history"],"sources":list(sources),"session_evidence":list(catalog),"status":"basic","projects":[e["id"] for e in entries if e["status"]=="active"]}
     if cfg.get("permissions",{}).get("paid_calls"):
         m=cfg["model"]
         budget=cfg["budget"]
         phase={"morning":"manana","midday":"tarde","evening":"cierre"}[a.phase]
         prompt=read("global/prompts/common.md")+"\n"+read("global/prompts/"+phase+".md")
-        payload=json.dumps({"instructions":prompt,"evidence":sources,"session_catalog":catalog,"context":report},ensure_ascii=False)
+        payload=json.dumps({"instructions":prompt,"evidence":sources,"session_catalog":catalog,"previous_runtime_reviews":previous,"context":report},ensure_ascii=False)
         # Conservative byte bound; provider-specific overhead must be configured.
         bound=len(payload.encode())+int(m["overhead_tokens"])
         output=int(m["max_output_tokens"])
