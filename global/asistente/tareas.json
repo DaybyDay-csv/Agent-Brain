@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "A01",
+      "title": "Configure private test environment",
+      "requires": [],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "A02",
+      "title": "Implement transactional reservations and checkpoints",
+      "requires": [
+        "A01"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "A03",
+      "title": "Implement authorized GitHub and source readers",
+      "requires": [
+        "A01"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "A04",
+      "title": "Implement budget guard and model adapter",
+      "requires": [
+        "A02"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "A05",
+      "title": "Connect three cycle workflows and validate reports",
+      "requires": [
+        "A03",
+        "A04"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "A06",
+      "title": "Implement restricted concurrent writer",
+      "requires": [
+        "A02",
+        "A03"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "A07",
+      "title": "Validate messaging eligibility and test recipient",
+      "requires": [
+        "A01"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "A08",
+      "title": "Implement delivery and authenticated feedback",
+      "requires": [
+        "A02",
+        "A07"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "A09",
+      "title": "Run seven-day shadow comparison",
+      "requires": [
+        "A05",
+        "A06"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "A10",
+      "title": "Approve staged cutover and rollback",
+      "requires": [
+        "A09",
+        "A08"
+      ],
+      "status": "pending",
+      "evidence": []
+    }
+  ]
+}
