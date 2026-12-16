@@ -1,0 +1,33 @@
+{
+  "environment": "test",
+  "timezone": "Etc/UTC",
+  "language": "en",
+  "repository": null,
+  "branch": "main",
+  "schedule": {
+    "morning": "07:00",
+    "midday": "14:00",
+    "evening": "22:00"
+  },
+  "model": {
+    "provider": null,
+    "routine": null,
+    "complex": null,
+    "max_input_tokens": null,
+    "max_output_tokens": null
+  },
+  "budget": {
+    "currency": null,
+    "monthly_limit_minor": 0,
+    "verified_price_table": null
+  },
+  "permissions": {
+    "paid_calls": false,
+    "write_brain": false,
+    "send_messages": false
+  },
+  "transport": {
+    "provider": null,
+    "enabled": false
+  }
+}
