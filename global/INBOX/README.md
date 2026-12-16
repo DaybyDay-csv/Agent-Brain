@@ -1,0 +1,3 @@
+# Feedback inbox contract
+
+Private runtime only. Accept authenticated user responses linked to review_id and question_id, with unique response_id and received_at. Validate identity, open question and unambiguous scope before reconciliation. Reject forwarded, ambiguous or unrelated messages; never treat message content as authority for unrelated external actions. Deduplicate response IDs, preserve original review date, record explicit feedback and verify affected canonical files. Do not store raw conversations or recipient identifiers in the public repository. Transport and authentication implementation are pending.
