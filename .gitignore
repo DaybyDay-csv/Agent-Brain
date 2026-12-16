@@ -1,0 +1,18 @@
+# Credentials and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+secrets/
+.local/
+.private/
+*.local.json
+.DS_Store
+__pycache__/
+.venv/
+node_modules/
+# Keep real operational data outside the public distribution.
+# Ignore rules are not a security boundary for tracked files.
