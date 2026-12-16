@@ -14,7 +14,8 @@
     "routine": null,
     "complex": null,
     "max_input_tokens": null,
-    "max_output_tokens": null
+    "max_output_tokens": null,
+    "allowed_hosts": []
   },
   "budget": {
     "currency": null,
@@ -29,5 +30,10 @@
   "transport": {
     "provider": null,
     "enabled": false
+  },
+  "external_snapshots": {
+    "enabled": false,
+    "directory": null,
+    "allowed_sources": []
   }
 }
