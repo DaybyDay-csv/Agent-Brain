@@ -8,7 +8,12 @@ class RuntimeTest(unittest.TestCase):
             scripts.mkdir(parents=True)
             for name in ("runtime","source_reader","evidence","external_sources"):
                 shutil.copyfile(pathlib.Path(__file__).with_name(name+".py"),scripts/(name+".py"))
-            (root/"index.jsonl").write_text("")
+            (root/"index.jsonl").write_text(json.dumps({"id":"demo","name":"Demo","path":"brain/demo","status":"active"})+"\n")
+            project=root/"brain/demo"
+            (project/"log").mkdir(parents=True)
+            for name in ("_index","OBJECTIVES","ROADMAP","COMMITMENTS","decisions","BLOCKERS","METRICS","OPERATIONS","BACKLOG"):
+                (project/(name+".md")).write_text("Synthetic project")
+            (project/"log/2026-01-01-test.md").write_text("Synthetic evidence")
             for name in ("CICLO","PORTFOLIO","CAPACITY","PRIORITIES","WAITING-FOR","FEEDBACK"):
                 (root/"global"/(name+".md")).write_text("Synthetic")
             def git(*args):
@@ -26,5 +31,7 @@ class RuntimeTest(unittest.TestCase):
                 report=json.loads(result.stdout)
                 self.assertEqual(report["phase"],phase)
                 self.assertEqual(report["coverage"],"PARTIAL")
+                self.assertEqual(report["projects"],["demo"])
+                self.assertEqual(len(report["session_evidence"]),1)
             self.assertNotEqual(run("morning").returncode,0)
 if __name__=="__main__": unittest.main()
