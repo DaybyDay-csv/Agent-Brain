@@ -1,0 +1,3 @@
+# Runtime hardening
+
+Paid calls now require model.allowed_hosts (explicit trusted provider hostnames). Redirects are rejected. Configure nonnegative finite prices, nonnegative integer monthly budget and nonnegative overhead. Evidence is capped at 1000 catalog records and 4 MB serialized source data after collection. This is not a streaming memory bound. Previous reviews are ordered by date and cycle. Coverage remains PARTIAL until external coverage can be verified. Interrupted reservations require manual inspection; never delete a spend reservation simply to retry. CI and live provider tests remain required.
