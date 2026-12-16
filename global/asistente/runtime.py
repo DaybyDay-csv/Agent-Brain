@@ -3,6 +3,7 @@ import argparse, datetime as dt, json, os, pathlib, sqlite3, subprocess, urllib.
 from zoneinfo import ZoneInfo
 from source_reader import collect
 from evidence import validate
+from external_sources import load
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 def main():
     p=argparse.ArgumentParser()
@@ -37,6 +38,13 @@ def main():
             path=base+"/"+name+".md"
             sources[path]=read(path)
     catalog=collect(ROOT,sha,entries)
+    ext=cfg.get("external_snapshots",{})
+    if ext.get("enabled") is True:
+        directory=pathlib.Path(ext["directory"]).resolve()
+        if directory.is_relative_to(ROOT): raise ValueError("Snapshots must be private")
+        imported=load(directory,{e["id"] for e in entries if e["status"]=="active"},set(ext["allowed_sources"]))
+        if set(imported)&set(catalog): raise ValueError("Evidence collision")
+        catalog.update(imported)
     previous=[]
     for (raw,) in db.execute("SELECT report FROM runs WHERE status='finished' AND id<>? ORDER BY id DESC LIMIT 10",(rid,)):
         if raw:
