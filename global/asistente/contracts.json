@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "contracts": {
+    "event": {
+      "required": [
+        "event_id",
+        "project_id",
+        "occurred_at",
+        "received_at",
+        "source_id",
+        "evidence_ref",
+        "status"
+      ]
+    },
+    "checkpoint": {
+      "required": [
+        "source_id",
+        "last_verified_cutoff",
+        "coverage"
+      ]
+    },
+    "review": {
+      "required": [
+        "review_id",
+        "phase",
+        "cutoff",
+        "timezone",
+        "brain_sha",
+        "coverage",
+        "facts",
+        "recommendations",
+        "questions"
+      ]
+    },
+    "question": {
+      "required": [
+        "review_id",
+        "question_id",
+        "project_id",
+        "text"
+      ]
+    },
+    "response": {
+      "required": [
+        "response_id",
+        "review_id",
+        "question_id",
+        "received_at",
+        "authenticated"
+      ]
+    },
+    "delivery": {
+      "required": [
+        "delivery_id",
+        "review_id",
+        "channel",
+        "status"
+      ]
+    },
+    "budget_reservation": {
+      "required": [
+        "reservation_id",
+        "period",
+        "currency",
+        "reserved_minor",
+        "status"
+      ]
+    }
+  },
+  "rules": [
+    "Stable IDs unique within environment",
+    "Evidence references must resolve to authorized sources",
+    "Reject unknown project IDs",
+    "No credentials or raw conversations",
+    "Validate types and allowed values in runtime before use"
+  ]
+}
