@@ -1,0 +1,217 @@
+{
+  "name": "Agent-Brain cycles - safe preview",
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "morning schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "node-2",
+      "name": "morning context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "phase-0",
+              "name": "phase",
+              "value": "morning",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "node-3",
+      "name": "midday schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 14 * * *"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "id": "node-4",
+      "name": "midday context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "phase-1",
+              "name": "phase",
+              "value": "midday",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        240,
+        180
+      ]
+    },
+    {
+      "id": "node-5",
+      "name": "evening schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 22 * * *"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        360
+      ]
+    },
+    {
+      "id": "node-6",
+      "name": "evening context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "phase-2",
+              "name": "phase",
+              "value": "evening",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        240,
+        360
+      ]
+    },
+    {
+      "id": "node-7",
+      "name": "Safe preview",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({json:{phase:i.json.phase, mode:'preview', cutoff:new Date().toISOString(), status:'NOT_CONNECTED', coverage:'PARTIAL', message:'Configure private source reader, budget guard and model adapter before enabling. No external actions performed.'}}));"
+      },
+      "position": [
+        500,
+        180
+      ]
+    }
+  ],
+  "connections": {
+    "morning schedule": {
+      "main": [
+        [
+          {
+            "node": "morning context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "morning context": {
+      "main": [
+        [
+          {
+            "node": "Safe preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "midday schedule": {
+      "main": [
+        [
+          {
+            "node": "midday context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "midday context": {
+      "main": [
+        [
+          {
+            "node": "Safe preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "evening schedule": {
+      "main": [
+        [
+          {
+            "node": "evening context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "evening context": {
+      "main": [
+        [
+          {
+            "node": "Safe preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Etc/UTC"
+  }
+}
