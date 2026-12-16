@@ -1,0 +1,3 @@
+# Webhook deployment
+
+Run webhook.py with private environment variables BRAIN_STATE, BRAIN_WA_APP_SECRET, BRAIN_WA_VERIFY_TOKEN, BRAIN_WA_RECIPIENT and BRAIN_WA_PHONE_ID. Configure a TLS reverse proxy exposing only /whatsapp to Meta, forwarding to loopback port 8766. Enforce body limits, connection limits and timeouts at the proxy; redact query strings and bodies from logs. Register the callback and subscribe to messages in your own Meta app. The GET challenge and POST signature checks are implemented. Feedback remains pending review; delivery status events are not processed. Run `python3 -m unittest discover -s global/asistente -p 'test_*.py'` before deployment. No public endpoint or real credentials are provided. Do not expose the separate runtime bridge.
