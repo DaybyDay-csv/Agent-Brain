@@ -1,0 +1,3 @@
+# Acceptance and rollback
+
+Test synthetic two-project portfolio, missing source, late event, Monday weekend recovery, DST, duplicate run, concurrent budget reservation, model timeout, invented evidence, concurrent Git write, unauthorized feedback and uncertain delivery. Verify no external side effects in preview. Test restoration of private state. Compare seven complete days in shadow mode with no messages or canonical writes; record discrepancies and approval. Only then enable permissions individually. Test actual provider delivery separately. Rollback: disable schedules and transport, revoke writer access, preserve receipts and checkpoints, resume previous approved process without duplicate reports. Never claim a test passed without dated evidence.
