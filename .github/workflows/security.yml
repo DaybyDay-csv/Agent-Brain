@@ -1,0 +1,24 @@
+name: Distribution security
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan Git history
+        run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.2 git --redact --log-opts="--all" /repo
+      - name: Check distribution structure
+        run: |
+          test ! -s index.jsonl
+          test -z "$(git ls-files brain | grep -vE '^brain/(README\.md|_template/)' || true)"
+          test -z "$(git ls-files | grep -Ei '\.(sqlite3?|db|pem|p12|key)(-|$)' || true)"
+          for f in bin/*.sh; do bash -n "$f"; done
