@@ -2,6 +2,10 @@
 
 A Git-backed shared memory and operating protocol for humans and AI agents.
 
+## Quick start
+
+Read [Getting started](docs/getting-started.md). To create a new private instance, run `bash bin/setup-private.sh` from the public template checkout. Verify private visibility before entering real data. In the private checkout run `python3 bin/doctor.py` and register a project with `python3 bin/new-project.py demo 'Demo project' --confirm-private`. See [onboarding tools](docs/onboarding-tools.md) and [synthetic examples](examples/demo-memory.md).
+
 ## Principles
 
 - The canonical Git branch is the source of truth for recorded project state.
@@ -14,9 +18,9 @@ A Git-backed shared memory and operating protocol for humans and AI agents.
 
 - `brain/`: project-specific objectives, roadmap, commitments, decisions, blockers, metrics, operations, backlog and session logs.
 - `global/`: portfolio, capacity, priorities, dependencies, feedback and daily/weekly reviews.
-- `bin/`: synchronization and agent setup utilities (planned).
-- `docs/`: setup and operating protocols (planned).
-- `examples/`: synthetic examples (planned).
+- `bin/`: synchronization and agent setup utilities.
+- `docs/`: setup and operating protocols.
+- `examples/`: synthetic examples.
 - `index.jsonl`: project registry.
 
 ## Daily operating cycle
@@ -25,4 +29,4 @@ Morning: review the previous day and propose three priorities. Midday: assess pr
 
 ## Status
 
-Foundation under development. Automation and synchronization utilities are not yet installed or validated. Do not store confidential project data in a public repository. Use a separate private operational instance and keep credentials in a secret store.
+Prototype under development. Synthetic assistant tests have passed; onboarding and live integrations require validation. See [delivery status](docs/phase-status.md). Do not store confidential project data in a public repository. Use a separate private operational instance and keep credentials in a secret store.
