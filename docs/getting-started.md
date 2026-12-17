@@ -2,6 +2,8 @@
 
 ## 1. Create your private instance
 
+For interactive bootstrap, run `bash bin/setup-private.sh` from the public template checkout. Alternatively use the manual steps below. Do not execute both paths for the same repository.
+
 Install Git, GitHub CLI (gh), Bash, Python 3.11+ and Gitleaks v8. Authenticate gh and Git. Choose a new repository name and replace OWNER and PRIVATE below. Do not use the public repository for operational data.
 
 ```bash
@@ -31,6 +33,8 @@ printf '%s\n' '{"id":"demo","name":"Demo","path":"brain/demo","status":"active"}
 ```
 
 Fill in the nine project documents and global/PORTFOLIO.md. Replace the synthetic project name with your own only inside the private instance. Follow docs/project-registry.md. Commit reviewed changes and use bash bin/brain-sync.sh publish.
+
+Alternatively use `python3 bin/new-project.py demo 'Demo project' --confirm-private` instead of the manual registration steps. Run `python3 bin/doctor.py` to check local prerequisites. See [onboarding tools](onboarding-tools.md).
 
 ## 3. Connect agents
 
