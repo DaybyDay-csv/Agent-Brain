@@ -16,3 +16,11 @@ __pycache__/
 node_modules/
 # Keep real operational data outside the public distribution.
 # Ignore rules are not a security boundary for tracked files.
+
+# Runtime state and local databases
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
