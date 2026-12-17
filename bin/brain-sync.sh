@@ -37,6 +37,18 @@ if ! git merge-base --is-ancestor "$ref" HEAD; then
  fail "Diverged history. Reconcile manually, review and retry."
 fi
 [[ "$(git rev-parse HEAD)" != "$(git rev-parse "$ref")" ]] || exit 0
+# Fail closed: only a verified private GitHub destination may receive operational memory.
+command -v gh >/dev/null || fail "Install and authenticate gh to verify repository privacy."
+url="$(git remote get-url --push "$remote")"
+case "$url" in
+ https://github.com/*) slug="${url#https://github.com/}" ;;
+ git@github.com:*) slug="${url#git@github.com:}" ;;
+ *) fail "Unsupported push remote; cannot verify privacy." ;;
+esac
+slug="${slug%.git}"
+[[ "$slug" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$ ]] || fail "Invalid GitHub repository."
+[[ "$(git remote get-url --push --all "$remote" | wc -l | tr -d ' ')" == 1 ]] || fail "Multiple push destinations forbidden."
+[[ "$(gh repo view "$slug" --json visibility --jq .visibility)" == PRIVATE ]] || fail "Push destination is not verified private."
 command -v gitleaks >/dev/null || fail "Install gitleaks before publishing."
 gitleaks git --redact --log-opts="$ref..HEAD" .
 gitleaks dir --redact .
