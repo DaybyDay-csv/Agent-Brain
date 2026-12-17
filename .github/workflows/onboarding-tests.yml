@@ -1,0 +1,23 @@
+name: Onboarding tests
+on:
+  push:
+    paths:
+      - 'bin/**'
+      - 'brain/_template/**'
+      - '.github/workflows/onboarding-tests.yml'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: bash -n bin/setup-private.sh
+      - run: python bin/test_onboarding.py -v
