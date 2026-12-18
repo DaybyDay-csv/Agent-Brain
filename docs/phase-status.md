@@ -27,4 +27,8 @@ The production candidate satisfies the attainable offline criteria. The followin
 - Baseline clean installation: GitHub Actions run [49938521092](https://github.com/DaybyDay-csv/Agent-Brain/actions/runs/49938521092), commit `145eb67`.
 - Baseline history scan: GitHub Actions run [49938521213](https://github.com/DaybyDay-csv/Agent-Brain/actions/runs/49938521213), 111 commits, no leaks reported.
 - Current local suite: 59 tests and the complete synthetic journey; details in `test-results.md`.
-- Current correction branch and new CI runs: recorded in the final delivery report after publication.
+- Audited implementation: `dcdf2e7` (`Deliver audited offline production candidate`).
+- Clean archive installation from `dcdf2e7`: passed on 2026-12-18 with 59 tests, three basic cycles and full synthetic E2E. Raw evidence: `evidence/clean-install-2026-12-18.txt`.
+- Correction branch: `audit/production-ready`.
+- Current GitHub Actions: [workflow runs for this branch](https://github.com/DaybyDay-csv/Agent-Brain/actions?query=branch%3Aaudit%2Fproduction-ready).
+- Executive delivery report: `delivery-report.md`.

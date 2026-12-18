@@ -75,4 +75,4 @@ See [agent configuration](docs/agent-configuration.md), [runtime](global/asisten
 - `COMPLETE` coverage means the configured required inputs were loaded. It does not prove that the evidence is true or semantically complete.
 - The simulated provider proves wiring only; it deliberately performs no semantic analysis.
 
-Read [architecture](docs/architecture.md), [security report](docs/security-audit.md), [test results](docs/test-results.md), [requirements and costs](docs/requirements-costs.md), [known limitations](docs/limitations.md) and the [11-phase status](docs/phase-status.md).
+Read [architecture](docs/architecture.md), [security report](docs/security-audit.md), [test results](docs/test-results.md), [requirements and costs](docs/requirements-costs.md), [known limitations](docs/limitations.md), the [11-phase status](docs/phase-status.md) and the [executive delivery report](docs/delivery-report.md).

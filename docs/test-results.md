@@ -66,4 +66,8 @@ Verified outcomes:
 
 ## Final verification register
 
-The final commit, clean-archive run and GitHub Actions links are recorded in `phase-status.md`. A successful simulated or mocked test is never represented as live integration evidence. Any failed or skipped gate remains in `limitations.md` and `production-checklist.md`.
+- Audited implementation commit: `dcdf2e7` (`Deliver audited offline production candidate`).
+- Clean `git archive` installation from that commit: **passed** on 2026-12-18. A fresh Git repository without source history passed all 59 tests, three basic cycles and the complete synthetic journey. Raw output: `evidence/clean-install-2026-12-18.txt`.
+- Current branch and GitHub Actions links: `phase-status.md`.
+
+A successful simulated or mocked test is never represented as live integration evidence. Any failed or skipped gate remains in `limitations.md` and `production-checklist.md`.
