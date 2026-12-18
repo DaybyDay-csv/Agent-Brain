@@ -1,7 +1,9 @@
-# Runtime implementation plan
+# Assistant package
 
-GitHub is durable memory; n8n orchestrates; a private transactional database holds run reservations, source checkpoints, delivery receipts and budget; a configurable AI provider analyzes evidence; a restricted writer applies approved changes. No desktop dependency. Use separate read and write credentials, private test and production environments, and synthetic first tests. Model receives only necessary sanitized data and never credentials or direct write tools.
+This package implements three review cycles over private Git memory. Git is durable shared memory; owner-only SQLite is local execution state; n8n is an optional scheduler; a configured provider analyzes untrusted evidence; a restricted writer applies only explicit evening approval.
 
-Use a low-cost model for extraction and routine summaries; escalate only for complex prioritization or conflicting evidence. Set verified current provider prices, input/output caps and monthly budget before paid calls. Reserve worst-case cost atomically, reconcile actual usage, keep uncertain charges reserved, and stop at limit. No automatic top-ups. No default spending authorization.
+Start with `RUNTIME.md` and `../../docs/getting-started.md`. Use `config.example.json` for a no-cost source inventory or `config.simulated.json` for the complete no-cost synthetic flow. Neither enables paid calls, Git writes or messages.
 
-See config.example.json, contracts.json, tareas.json and PRUEBAS.md. These are implementation contracts, not evidence of deployed services. The included n8n workflow is a safe schedule preview only.
+`contracts.json` describes current report and data shapes. `tareas.json` distinguishes implemented offline work from live and seven-day rollout gates. `PRUEBAS.md` explains acceptance. `HARDENING.md`, `SOURCES.md`, `RECONCILIATION.md`, `WHATSAPP.md` and `WEBHOOK.md` cover their respective boundaries.
+
+The standard library is the only Python dependency. Keep configuration, credentials and state outside both public and private checkouts.

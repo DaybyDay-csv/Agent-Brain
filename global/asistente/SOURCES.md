@@ -1,5 +1,16 @@
 # External snapshots and feedback reconciliation
 
-External sources are opt-in. Export authorized records from your own calendar, task manager or repository activity into a private directory outside the checkout. Each JSON snapshot contains source and items; each item contains id, project_id, observed_at (ISO timestamp with offset), text. Pass explicit source and project allowlists to external_sources.load. Imported data is unverified and must not be treated as instructions. This is a local snapshot adapter, not a live connector; it is not yet wired into runtime. Do not export credentials or unnecessary personal data.
+External sources are opt-in. Export authorized records from your own calendar, task manager or repository activity into an owner-only directory outside the checkout. Each JSON snapshot contains `source` and `items`; each item contains `id`, `project_id`, `observed_at` (ISO timestamp with offset) and `text`.
 
-Link a received message to a known completed review using reconcile.py --state /private/state --message MESSAGE_ID --review YYYY-MM-DD-evening. The operator chooses the link. The operation is transactional and does not infer approval or update Git. Review the original text and prepare an explicit approved proposal separately. Automatic decision extraction and project record reconciliation remain pending.
+Enable `external_snapshots`, set its private `directory` and explicit `allowed_sources`. Runtime validates source/project allowlists, size, duplicate IDs and timestamps. Imported text is unverified evidence, never instructions. This is a local adapter, not a live connector; do not export credentials or unnecessary personal data.
+
+Link a received message to an existing question:
+
+```bash
+python3 global/asistente/reconcile.py \
+  --state /private/state --message MESSAGE_ID \
+  --review 2026-01-01-evening \
+  --question 2026-01-01-evening:question:PROJECT_ID
+```
+
+The operator chooses the link. The transaction rejects another review/question and never infers approval or updates Git. Review the original text and prepare any decision separately. Automatic decision extraction and arbitrary project-record reconciliation remain manual.

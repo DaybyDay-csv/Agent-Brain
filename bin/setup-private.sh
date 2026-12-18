@@ -17,5 +17,8 @@ git clone --depth 1 https://github.com/DaybyDay-csv/Agent-Brain.git "$tmp/templa
 gh repo create "$repo" --private --clone
 [[ "$(gh repo view "$repo" --json visibility --jq .visibility)" == PRIVATE ]] || { echo "Privacy check failed" >&2; exit 1; }
 git -C "$tmp/template" archive HEAD | tar -x -C "$name"
-echo "Private repository created. Review files in $name, then commit and push explicitly."
+source_sha="$(git -C "$tmp/template" rev-parse HEAD)"
+printf '%s\n' "$source_sha" > "$name/TEMPLATE_SOURCE"
+echo "Private repository created from template revision $source_sha."
+echo "Review files in $name, then commit and push explicitly."
 echo "Read docs/getting-started.md and run python3 bin/doctor.py."

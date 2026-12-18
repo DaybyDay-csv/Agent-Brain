@@ -1,3 +1,30 @@
-# Delivery status
+# Delivery status: 11 phases
 
-Phases 1–7: foundations published. Phase 8: prototype and synthetic CI tests published; several checks passed. Provider simulation, full integration, and live deployment remain unverified. Phase 9: onboarding deliverables complete; offline onboarding CI passed (run 49937711290). Live private repository bootstrap and clean-install end-to-end verification remain phase 11 gates. This does not certify phase 8 production readiness. Phase 10: security audit pending. Phase 11: clean-install validation pending. Keep private operational data out of this public repository.
+Audit date: 2026-12-17. Baseline: `145eb673d89f80c7d997dbbc2ffc5540e2961221`. Status is based on executable evidence, not previous completion claims.
+
+| Phase | Definitive state | Verifiable evidence | Remaining gate |
+|---|---|---|---|
+| 1. Foundation and public template | **Offline verified** | Empty registry, templates, trust contract and structural tests; baseline commit `972a778` onward | Keep real operational data out of the public repository |
+| 2. Project memory | **Offline verified** | Nine-document template, atomic registration and validation; `test_onboarding.py` | Owner must fill and approve real project records |
+| 3. Portfolio memory and operating cycle | **Implemented** | Global documents and `CICLO.md`; runtime loads six global sources at a pinned SHA | External live sources and semantic coverage remain deployment-specific |
+| 4. Multi-agent protocol and selection | **Offline verified** | `docs/agent-protocol.md`, `brain.py`; two-agent selection/read/write, ambiguity and path tests | Host-specific connector/hook behavior needs live verification |
+| 5. Synchronization and publication | **Offline verified; live destination pending** | `brain-sync.sh`; five local-remote tests for pull, publish, public denial, scan failure and divergence | Private GitHub bootstrap and branch protection require owner evidence |
+| 6. Assistant intelligence and provider configuration | **Simulated/mocked verified** | Trusted phase prompts, simulated provider, bounded paid adapter, price/usage tests | Live provider privacy, tokenizer, pricing and request reconciliation |
+| 7. n8n orchestration | **Bridge verified locally; n8n pending** | Two inactive structurally tested workflows; authenticated real loopback HTTP test | Import, credentials, private networking, schedules and retries in an actual n8n deployment |
+| 8. Three cycles, writer, feedback and transport | **Offline implemented; live activation pending** | Three-cycle E2E, approved writer, recovery, feedback links and mocked transport tests | Seven-day shadow; live WhatsApp/delivery; writer remains limited to daily evening file |
+| 9. Onboarding and synthetic example | **Offline verified** | Four onboarding tests, diagnostics and `examples/run-synthetic.py` with two projects/two agents | Live `gh repo create` path and target-host adapter validation |
+| 10. Security and supply chain | **Hardened; new CI evidence required per revision** | Baseline full-history scan run `49938521213`; security corrections in `security-audit.md`; pinned CI dependencies | New-revision CI, live TLS/network controls and human privacy review |
+| 11. Validation and delivery | **Offline candidate; production activation pending** | 59 tests plus complete synthetic journey; installation, recovery, costs, limitations and production checklist | Final per-commit CI, clean archive evidence, live gates and seven-day shadow rollout |
+
+## Acceptance interpretation
+
+Phases marked **offline verified** have executable local evidence. **Implemented** means the mechanism exists but does not by itself certify live deployment. No phase marked with a pending live gate is represented as activated production.
+
+The production candidate satisfies the attainable offline criteria. The following cannot be completed without owner input or elapsed time: real credentials/integrations, live recipient approval, deployment-specific controls, seven-day shadow comparison and staged cutover approval. See `limitations.md` and `production-checklist.md`.
+
+## Verification register
+
+- Baseline clean installation: GitHub Actions run [49938521092](https://github.com/DaybyDay-csv/Agent-Brain/actions/runs/49938521092), commit `145eb67`.
+- Baseline history scan: GitHub Actions run [49938521213](https://github.com/DaybyDay-csv/Agent-Brain/actions/runs/49938521213), 111 commits, no leaks reported.
+- Current local suite: 59 tests and the complete synthetic journey; details in `test-results.md`.
+- Current correction branch and new CI runs: recorded in the final delivery report after publication.

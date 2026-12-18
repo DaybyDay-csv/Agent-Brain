@@ -1,0 +1,112 @@
+Audit verification date: 2026-12-18
+Python 3.14.6
+git version 2.50.1 (Apple Git-155)
+
+== Assistant ==
+test_authenticated_loopback_review_and_duplicate (test_bridge.BridgeTests.test_authenticated_loopback_review_and_duplicate) ... ok
+test_cross_project_reference_rejected (test_evidence.EvidenceTests.test_cross_project_reference_rejected) ... ok
+test_duplicate_question_ids_rejected (test_evidence.EvidenceTests.test_duplicate_question_ids_rejected) ... ok
+test_model_approval_or_unknown_fields_rejected (test_evidence.EvidenceTests.test_model_approval_or_unknown_fields_rejected) ... ok
+test_non_object_items_rejected (test_evidence.EvidenceTests.test_non_object_items_rejected) ... ok
+test_prompt_injection_is_not_an_approval_channel (test_evidence.EvidenceTests.test_prompt_injection_is_not_an_approval_channel) ... ok
+test_unknown_reference (test_evidence.EvidenceTests.test_unknown_reference) ... ok
+test_valid (test_evidence.EvidenceTests.test_valid) ... ok
+test_allowlist_and_deduplication (test_external_sources.ExternalSourceTests.test_allowlist_and_deduplication) ... ok
+test_naive_timestamp_rejected (test_external_sources.ExternalSourceTests.test_naive_timestamp_rejected) ... ok
+test_dedup (test_feedback.FeedbackTests.test_dedup) ... ok
+test_invalid_message_shape_is_ignored (test_feedback.FeedbackTests.test_invalid_message_shape_is_ignored) ... ok
+test_malformed_payload_rejected (test_feedback.FeedbackTests.test_malformed_payload_rejected) ... ok
+test_oversized_payload_rejected_before_signature_validation (test_feedback.FeedbackTests.test_oversized_payload_rejected_before_signature_validation) ... ok
+test_wrong_destination (test_feedback.FeedbackTests.test_wrong_destination) ... ok
+test_wrong_sender (test_feedback.FeedbackTests.test_wrong_sender) ... ok
+test_wrong_signature (test_feedback.FeedbackTests.test_wrong_signature) ... ok
+test_endpoint_policy (test_provider.ProviderTests.test_endpoint_policy) ... ok
+test_price_and_cost_validation (test_provider.ProviderTests.test_price_and_cost_validation) ... ok
+test_link_only_to_open_question_and_never_approval (test_reconcile.ReconcileTests.test_link_only_to_open_question_and_never_approval) ... ok
+test_abandon_retains_spend_and_marks_attempt (test_recover.RecoveryTests.test_abandon_retains_spend_and_marks_attempt) ... ok
+test_finished_run_cannot_be_abandoned (test_recover.RecoveryTests.test_finished_run_cannot_be_abandoned) ... ok
+test_basic_mode_has_no_fake_draft (test_runtime.RuntimeTests.test_basic_mode_has_no_fake_draft) ... ok
+test_budget_block_can_be_retried_after_configuration_change (test_runtime.RuntimeTests.test_budget_block_can_be_retried_after_configuration_change) ... ok
+test_concurrent_budget_reservations_do_not_exceed_limit (test_runtime.RuntimeTests.test_concurrent_budget_reservations_do_not_exceed_limit) ... ok
+test_concurrent_same_review_has_one_winner (test_runtime.RuntimeTests.test_concurrent_same_review_has_one_winner) ... ok
+test_interrupted_run_recovers_and_retries_with_spend_retained (test_runtime.RuntimeTests.test_interrupted_run_recovers_and_retries_with_spend_retained) ... ok
+test_missing_source_is_partial (test_runtime.RuntimeTests.test_missing_source_is_partial) ... ok
+test_model_failure_retains_uncertain_reservation (test_runtime.RuntimeTests.test_model_failure_retains_uncertain_reservation) ... ok
+test_paid_adapter_reconciles_actual_usage (test_runtime.RuntimeTests.test_paid_adapter_reconciles_actual_usage) ... ok
+test_paid_provider_requires_explicit_permission (test_runtime.RuntimeTests.test_paid_provider_requires_explicit_permission) ... ok
+test_successful_review_cannot_be_retried (test_runtime.RuntimeTests.test_successful_review_cannot_be_retried) ... ok
+test_three_cycles_simulated (test_runtime.RuntimeTests.test_three_cycles_simulated) ... ok
+test_legacy_abandoned_spend_gets_new_reservation_id (test_state_store.StateStoreTests.test_legacy_abandoned_spend_gets_new_reservation_id) ... ok
+test_owner_only_permissions (test_state_store.StateStoreTests.test_owner_only_permissions) ... ok
+test_repository_state_rejected (test_state_store.StateStoreTests.test_repository_state_rejected) ... ok
+test_successful_run_is_immutable (test_state_store.StateStoreTests.test_successful_run_is_immutable) ... ok
+test_mocked_acceptance_is_not_delivery_confirmation (test_transport.TransportTests.test_mocked_acceptance_is_not_delivery_confirmation) ... usage: python3.14 -m unittest [-h] --state STATE --config CONFIG
+                              --review REVIEW --approve APPROVE
+python3.14 -m unittest: error: Already reserved; inspect delivery
+ok
+test_permission_gate_blocks_before_provider (test_transport.TransportTests.test_permission_gate_blocks_before_provider) ... usage: python3.14 -m unittest [-h] --state STATE --config CONFIG
+                              --review REVIEW --approve APPROVE
+python3.14 -m unittest: error: Sending disabled by configuration or environment
+ok
+test_uncertain_delivery_is_not_retried (test_transport.TransportTests.test_uncertain_delivery_is_not_retried) ... usage: python3.14 -m unittest [-h] --state STATE --config CONFIG
+                              --review REVIEW --approve APPROVE
+python3.14 -m unittest: error: Delivery uncertain; do not retry automatically
+usage: python3.14 -m unittest [-h] --state STATE --config CONFIG
+                              --review REVIEW --approve APPROVE
+python3.14 -m unittest: error: Already reserved; inspect delivery
+ok
+test_complete_evening_flow_and_guards (test_writer.WriterTests.test_complete_evening_flow_and_guards) ... ok
+test_partial_review_is_not_eligible (test_writer.WriterTests.test_partial_review_is_not_eligible) ... ok
+test_revision_change_invalidates_approval (test_writer.WriterTests.test_revision_change_invalidates_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 50.639s
+
+OK
+Provider accepted notification; delivery not confirmed
+
+== Onboarding ==
+test_registration_and_diagnostics (__main__.OnboardingTests.test_registration_and_diagnostics) ... ok
+test_selection_fails_closed_on_missing_conflicting_or_ambiguous_input (__main__.OnboardingTests.test_selection_fails_closed_on_missing_conflicting_or_ambiguous_input) ... ok
+test_tampered_session_cannot_escape_log_directory (__main__.OnboardingTests.test_tampered_session_cannot_escape_log_directory) ... ok
+test_two_agents_select_read_and_append_memory (__main__.OnboardingTests.test_two_agents_select_read_and_append_memory) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.611s
+
+OK
+
+== Synchronization ==
+test_divergence_and_dirty_files_are_preserved (__main__.SyncTests.test_divergence_and_dirty_files_are_preserved) ... ok
+test_public_destination_fails_before_push (__main__.SyncTests.test_public_destination_fails_before_push) ... ok
+test_publish_scans_and_verifies_remote_revision (__main__.SyncTests.test_publish_scans_and_verifies_remote_revision) ... ok
+test_pull_fast_forwards_clean_checkout (__main__.SyncTests.test_pull_fast_forwards_clean_checkout) ... ok
+test_scan_failure_prevents_publication (__main__.SyncTests.test_scan_failure_prevents_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 9.610s
+
+OK
+
+== Update ==
+test_destination_symlink_rejected_without_external_write (__main__.UpdateTests.test_destination_symlink_rejected_without_external_write) ... ok
+test_dry_run_and_apply_preserve_operational_memory (__main__.UpdateTests.test_dry_run_and_apply_preserve_operational_memory) ... ok
+test_operational_source_and_dirty_target_rejected (__main__.UpdateTests.test_operational_source_and_dirty_target_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.869s
+
+OK
+
+== Distribution ==
+test_contracts_and_delivery_tasks_are_current (__main__.DistributionTests.test_contracts_and_delivery_tasks_are_current) ... ok
+test_default_configs_have_no_spending_or_external_side_effects (__main__.DistributionTests.test_default_configs_have_no_spending_or_external_side_effects) ... ok
+test_n8n_workflows_are_inactive_and_structurally_connected (__main__.DistributionTests.test_n8n_workflows_are_inactive_and_structurally_connected) ... ok
+test_public_structure_contains_no_operational_projects (__main__.DistributionTests.test_public_structure_contains_no_operational_projects) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.045s
+
+OK
+
+== Shell and diff checks ==

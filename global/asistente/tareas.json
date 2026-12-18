@@ -1,97 +1,74 @@
 {
-  "version": 1,
+  "version": 2,
   "tasks": [
     {
       "id": "A01",
       "title": "Configure private test environment",
       "requires": [],
-      "status": "pending",
-      "evidence": []
+      "status": "implemented_offline_live_setup_required",
+      "evidence": ["bin/test_onboarding.py", "examples/run-synthetic.py"]
     },
     {
       "id": "A02",
       "title": "Implement transactional reservations and checkpoints",
-      "requires": [
-        "A01"
-      ],
-      "status": "pending",
-      "evidence": []
+      "requires": ["A01"],
+      "status": "implemented_and_tested_offline",
+      "evidence": ["global/asistente/state_store.py", "global/asistente/test_runtime.py"]
     },
     {
       "id": "A03",
-      "title": "Implement authorized GitHub and source readers",
-      "requires": [
-        "A01"
-      ],
-      "status": "pending",
-      "evidence": []
+      "title": "Implement authorized Git and local snapshot readers",
+      "requires": ["A01"],
+      "status": "implemented_and_tested_offline",
+      "evidence": ["global/asistente/source_reader.py", "global/asistente/test_external_sources.py"]
     },
     {
       "id": "A04",
-      "title": "Implement budget guard and model adapter",
-      "requires": [
-        "A02"
-      ],
-      "status": "pending",
-      "evidence": []
+      "title": "Implement budget guard and model adapters",
+      "requires": ["A02"],
+      "status": "simulated_and_mocked_live_provider_required",
+      "evidence": ["global/asistente/provider.py", "global/asistente/test_runtime.py", "global/asistente/test_provider.py"]
     },
     {
       "id": "A05",
-      "title": "Connect three cycle workflows and validate reports",
-      "requires": [
-        "A03",
-        "A04"
-      ],
-      "status": "pending",
-      "evidence": []
+      "title": "Connect three cycles and validate reports",
+      "requires": ["A03", "A04"],
+      "status": "implemented_and_tested_with_simulated_provider",
+      "evidence": ["global/asistente/test_runtime.py", "examples/run-synthetic.py"]
     },
     {
       "id": "A06",
-      "title": "Implement restricted concurrent writer",
-      "requires": [
-        "A02",
-        "A03"
-      ],
-      "status": "pending",
-      "evidence": []
+      "title": "Implement restricted reviewed writer",
+      "requires": ["A02", "A03"],
+      "status": "implemented_and_tested_offline",
+      "evidence": ["global/asistente/writer.py", "global/asistente/test_writer.py"]
     },
     {
       "id": "A07",
       "title": "Validate messaging eligibility and test recipient",
-      "requires": [
-        "A01"
-      ],
-      "status": "pending",
+      "requires": ["A01"],
+      "status": "pending_owner_credentials_and_recipient",
       "evidence": []
     },
     {
       "id": "A08",
       "title": "Implement delivery and authenticated feedback",
-      "requires": [
-        "A02",
-        "A07"
-      ],
-      "status": "pending",
-      "evidence": []
+      "requires": ["A02", "A07"],
+      "status": "implemented_with_mocked_provider_live_activation_blocked",
+      "evidence": ["global/asistente/test_transport.py", "global/asistente/test_feedback.py", "global/asistente/test_reconcile.py"]
     },
     {
       "id": "A09",
       "title": "Run seven-day shadow comparison",
-      "requires": [
-        "A05",
-        "A06"
-      ],
-      "status": "pending",
+      "requires": ["A05", "A06"],
+      "status": "pending_seven_consecutive_days",
       "evidence": []
     },
     {
       "id": "A10",
       "title": "Approve staged cutover and rollback",
-      "requires": [
-        "A09",
-        "A08"
-      ],
-      "status": "pending",
+      "requires": ["A09", "A08"],
+      "status": "pending_human_production_approval",
       "evidence": []
     }
   ]
