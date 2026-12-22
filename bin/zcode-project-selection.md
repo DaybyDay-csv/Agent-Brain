@@ -1,9 +1,17 @@
 # Local coding-agent adapter (ZCode / OpenCode)
 
-Configure BRAIN_ROOT, canonical branch, workspace mappings and a session-specific state location. A future installer may wire this into startup hooks; until installed, invoke manually.
+Configure the private checkout, canonical branch, workspace keys and a separate owner-only state file for each session. Read `AGENTS.md`, `docs/agent-protocol.md` and `docs/agent-configuration.md`.
 
-At session start, synchronize Brain, resolve the real working directory (including symlinks), and follow docs/agent-protocol.md. Do not reuse stale selection from another session. Persist canonical project ID, optional subproject, session ID and selection status in local session state; verify the saved state. Subagents inherit scope without modifying parent state. Announce the selected project before other visible progress messages. If state cannot be saved, disclose that selection is not activated.
+At session start, synchronize when appropriate, resolve the real working directory (including symlinks) and select a unique project:
 
-Suggested command interface (contract, not yet implemented): `/brain` shows state, `/brain open <id>` selects a verified project, `/brain morning`, `/brain midday`, `/brain evening` run global review procedures without changing selection. Manual reviews do not schedule or send messages; simulations are read-only.
+```bash
+python3 bin/brain.py select PROJECT_ID_OR_ALIAS --session SESSION_ID --state /private/session.json
+python3 bin/brain.py select --workspace-key WORKSPACE_KEY --session SESSION_ID --state /private/session.json
+python3 bin/brain.py read --state /private/session.json
+```
 
-Use the project's own repository for code and the Brain for shared memory. Follow AGENTS.md for publishing and conflict handling.
+Natural-language context may guide the agent, but it must resolve to an exact registered ID, name, alias or unique workspace key before writing. Unknown, conflicting or ambiguous destinations require confirmation. Do not reuse stale selection across independent sessions. Subagents inherit scope without changing parent state.
+
+Record start/change/close with `brain.py log`. Keep implementation in the project's own repository and shared context in the private Brain. Review and commit explicitly; publish only through the guarded sync path with authorization.
+
+`install-zcode-command.sh` installs a command document, not a startup hook. Host-specific slash-command behavior must be tested. Manual morning/midday/evening reviews do not schedule or send messages; simulations never write operational memory.

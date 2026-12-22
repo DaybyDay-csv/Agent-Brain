@@ -10,15 +10,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: Scan Git history
-        run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.2 git --redact --log-opts="--all" /repo
+        run: >-
+          docker run --rm --network none --read-only --cap-drop ALL
+          --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid
+          -v "$PWD:/repo:ro"
+          zricethezav/gitleaks:v8.24.2@sha256:b5918eb91b8d2473cec722f066abb4352e4ffdc4ec9f4283ec143aba9ec9ebc4
+          git --redact --log-opts="--all" /repo
       - name: Check distribution structure
         run: |
           test ! -s index.jsonl
           test -z "$(git ls-files brain | grep -vE '^brain/(README\.md|_template/)' || true)"
-          test -z "$(git ls-files | grep -Ei '\.(sqlite3?|db|pem|p12|key)(-|$)' || true)"
+          test -z "$(git ls-files | grep -Ei '\.(sqlite3?|db|pem|p12|key|pyc)(-|$)' || true)"
+          test -z "$(git ls-files | grep -E '(^|/)__pycache__/' || true)"
           for f in bin/*.sh; do bash -n "$f"; done
+          python bin/test_distribution.py

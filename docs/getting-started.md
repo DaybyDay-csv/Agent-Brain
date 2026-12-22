@@ -1,10 +1,33 @@
 # Getting started
 
-## 1. Create your private instance
+## 1. Evaluate without accounts or spending
 
-For interactive bootstrap, run `bash bin/setup-private.sh` from the public template checkout. Alternatively use the manual steps below. Do not execute both paths for the same repository.
+Install Python 3.11+, Git and Bash. From the public checkout:
 
-Install Git, GitHub CLI (gh), Bash, Python 3.11+ and Gitleaks v8. Authenticate gh and Git. Choose a new repository name and replace OWNER and PRIVATE below. Do not use the public repository for operational data.
+```bash
+python3 examples/run-synthetic.py --target /tmp/agent-brain-demo
+python3 -m unittest discover -s global/asistente -p 'test_*.py' -v
+python3 bin/test_onboarding.py -v
+python3 bin/test_sync.py -v
+python3 bin/test_update.py -v
+python3 bin/test_distribution.py -v
+```
+
+The example uses a new target and creates a sibling `-state` directory. It performs no network or paid call and does not publish. Do not reuse an existing target.
+
+## 2. Create a private operational repository
+
+### Interactive GitHub path
+
+Install Git, Bash, Python 3.11+, GitHub CLI and Gitleaks v8. Authenticate `gh`. From the public template checkout:
+
+```bash
+bash bin/setup-private.sh
+```
+
+Enter a new `OWNER/REPOSITORY` and type `yes`. The script clones the public template, creates a private repository and checks `visibility == PRIVATE`. It does not commit or push the imported files for you. Live creation requires the owner's GitHub authorization and is not part of offline tests.
+
+### Manual path
 
 ```bash
 git clone https://github.com/DaybyDay-csv/Agent-Brain.git agent-brain-template
@@ -12,10 +35,11 @@ gh repo create OWNER/PRIVATE --private --clone
 gh repo view OWNER/PRIVATE --json visibility --jq .visibility
 ```
 
-Continue only if visibility is PRIVATE. From the directory containing both clones:
+Continue only when the result is `PRIVATE`. From the directory containing both clones:
 
 ```bash
 git -C agent-brain-template archive HEAD | tar -x -C PRIVATE
+git -C agent-brain-template rev-parse HEAD > PRIVATE/TEMPLATE_SOURCE
 cd PRIVATE
 git add .
 git commit -m "Initialize private Agent-Brain"
@@ -23,38 +47,66 @@ git branch -M main
 git push -u origin main
 ```
 
-This copies tracked files without the template Git history. Review the copied files before committing. Enable branch protections and restrict collaborators.
+This imports tracked files without template history. Review every file before committing. Restrict collaborators and protect the canonical branch. Never run both bootstrap paths for the same target.
 
-## 2. Register your first project
-
-```bash
-cp -R brain/_template brain/demo
-printf '%s\n' '{"id":"demo","name":"Demo","path":"brain/demo","status":"active"}' >> index.jsonl
-```
-
-Fill in the nine project documents and global/PORTFOLIO.md. Replace the synthetic project name with your own only inside the private instance. Follow docs/project-registry.md. Commit reviewed changes and use bash bin/brain-sync.sh publish.
-
-Alternatively use `python3 bin/new-project.py demo 'Demo project' --confirm-private` instead of the manual registration steps. Run `python3 bin/doctor.py` to check local prerequisites. See [onboarding tools](onboarding-tools.md).
-
-## 3. Connect agents
-
-Give each agent access only to the private instance it needs. Read AGENTS.md and docs/agent-protocol.md. Configure the ChatGPT and ZCode adapters using bin/chatgpt-project-selection.md and bin/zcode-project-selection.md. Verify that the agent announces the correct project, reads its documents and records a session log. Use separate worktrees for parallel changes. See docs/synchronization.md.
-
-## 4. Run a no-cost review
-
-Copy global/asistente/config.example.json outside the checkout. Set timezone and language. Leave paid_calls, write_brain and send_messages disabled. Create a private state directory outside the repository.
+## 3. Register the first project
 
 ```bash
-python3 -m unittest discover -s global/asistente -p 'test_*.py' -v
-python3 global/asistente/runtime.py morning --config /private/config.json --state /private/state
+python3 bin/doctor.py
+python3 bin/new-project.py demo 'Demo project' \
+  --alias demo --workspace-key demo-workspace --activate --confirm-private
 ```
 
-Replace /private paths with actual writable private paths. Run midday and evening similarly. Each date/phase is reserved once. Basic reports are PARTIAL; this is expected.
+`--confirm-private` is an operator assertion, not a replacement for the visibility check. Without `--activate`, the project is created as `proposed` and runtime ignores it until you explicitly change its status. The registry is appended atomically; the script never commits or pushes.
 
-## 5. Optional automation
+Fill the nine documents under `brain/demo/` and update `global/PORTFOLIO.md`. Keep commitments awaiting human approval distinct from confirmed decisions. Then:
 
-Import global/n8n/Brain-Cycles.json inactive. Configure your timezone and inspect the preview. For the bridge variant follow global/n8n/BRIDGE.md; loopback must refer to the bridge host, not an unrelated container. Enable schedules only after testing. Provider and WhatsApp setup require your own credentials and explicit permissions; see global/asistente/RUNTIME.md, HARDENING.md, WHATSAPP.md and WEBHOOK.md. Do not expose the runtime bridge publicly.
+```bash
+git add brain/demo index.jsonl global/PORTFOLIO.md
+git commit -m 'Register demo project'
+bash bin/brain-sync.sh publish
+```
 
-## 6. Acceptance
+`publish` requires authenticated `gh`, Gitleaks, a single supported GitHub push destination and verified private visibility. Review the diff yourself: secret scanners cannot recognize every private fact.
 
-Confirm private visibility, clean synchronization, correct project selection, session logging, successful synthetic tests and three no-cost reviews. Live provider, n8n and WhatsApp validation are separate deployment checks. Do not enable spending or messaging until those checks pass.
+## 4. Connect agents
+
+Follow [agent configuration](agent-configuration.md). Select a project by exact ID/alias or workspace key, read its memory and record a session log. Use separate state files and worktrees for parallel agents.
+
+## 5. Run reviews without spending
+
+Copy `global/asistente/config.example.json` to an owner-only location outside the checkout. Set the IANA timezone. Leave all permissions and transport disabled.
+
+```bash
+bash bin/brain-sync.sh pull
+python3 global/asistente/runtime.py morning --config /private/config.json --state /private/runtime
+python3 global/asistente/runtime.py midday --config /private/config.json --state /private/runtime
+python3 global/asistente/runtime.py evening --config /private/config.json --state /private/runtime
+```
+
+A `null` provider produces a source inventory without an AI draft. To exercise the complete writer flow without AI, use `config.simulated.json` instead. Simulated output is explicitly marked and has no semantic value.
+
+Each local date/phase is reserved once. Do not delete the database to bypass a duplicate. Follow [recovery](recovery.md) if a run was interrupted.
+
+## 6. Approve an evening review
+
+Inspect the evidence and draft, then write the final Markdown yourself. Enable `permissions.write_brain` only for the approved environment. The checkout must be clean and still at the reviewed SHA.
+
+```bash
+python3 global/asistente/writer.py \
+  --state /private/runtime --config /private/config.json \
+  --review 2026-01-01-evening --approve 2026-01-01-evening \
+  --markdown /private/approved-evening.md
+```
+
+The writer creates `global/DAILY/2026-01-01.md` only. Review, commit and publish explicitly. It does not update arbitrary project fields, infer approval or send a message.
+
+## 7. Optional integrations and activation
+
+- [Runtime and provider setup](../global/asistente/RUNTIME.md)
+- [n8n](../global/n8n/README.md) and [bridge](../global/n8n/BRIDGE.md)
+- [WhatsApp](../global/asistente/WHATSAPP.md) and [webhook](../global/asistente/WEBHOOK.md)
+- [Template updates](synchronization.md#template-updates)
+- [Production checklist](production-checklist.md)
+
+Keep every workflow inactive until synthetic acceptance, live test-environment checks and a seven-day shadow comparison are complete. Enable paid calls, writing and messaging independently.

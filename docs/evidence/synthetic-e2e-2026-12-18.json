@@ -1,0 +1,35 @@
+{
+  "target": "/private/tmp/agent-brain-synthetic-final",
+  "state": "/private/tmp/agent-brain-synthetic-final-state",
+  "projects": [
+    "demo-studio",
+    "demo-ops"
+  ],
+  "agent_selections": {
+    "agent-a": "demo-studio",
+    "agent-b": "demo-ops"
+  },
+  "reviews": {
+    "morning": "simulated_human_review_required",
+    "midday": "simulated_human_review_required",
+    "evening": "simulated_human_review_required"
+  },
+  "writer": "global/DAILY/2026-01-01.md",
+  "update": {
+    "source_revision": "145eb673d89f80c7d997dbbc2ffc5540e2961221",
+    "changed_files": [
+      "bin/README.md"
+    ],
+    "applied": true,
+    "committed": false,
+    "preserved": [
+      "index.jsonl",
+      "brain/<projects>",
+      "global operational memory",
+      "private state"
+    ],
+    "note": "Review the diff and upstream removals manually; commit and publish explicitly."
+  },
+  "external_calls": 0,
+  "published": false
+}

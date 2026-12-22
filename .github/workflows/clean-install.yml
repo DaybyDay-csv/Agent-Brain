@@ -5,12 +5,12 @@ permissions:
 jobs:
   clean-install:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
       - name: Install from archive without source history
@@ -25,10 +25,14 @@ jobs:
           git config user.name "Synthetic Test"
           git add .
           git commit -qm bootstrap
-          python bin/new-project.py --help
+          python bin/doctor.py
           python bin/test_onboarding.py
+          python bin/test_sync.py
+          python bin/test_update.py
+          python bin/test_distribution.py
           python -m unittest discover -s global/asistente -p 'test_*.py'
           for phase in morning midday evening; do
             python global/asistente/runtime.py "$phase" --config global/asistente/config.example.json --state "$root/state"
           done
           python -c 'import sqlite3,sys; db=sqlite3.connect(sys.argv[1]); assert db.execute("select count(*) from runs where status=?",("finished",)).fetchone()[0]==3; assert db.execute("select count(*) from spend").fetchone()[0]==0' "$root/state/runtime.sqlite"
+          python examples/run-synthetic.py --target "$root/synthetic-instance"

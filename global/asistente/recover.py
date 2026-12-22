@@ -1,21 +1,64 @@
-"""Offline operator recovery. Stop all workers before use."""
-import argparse,pathlib,sqlite3,re,json
-def abandon(db,rid):
-    with db:
-        db.execute("BEGIN IMMEDIATE")
-        row=db.execute("SELECT status FROM runs WHERE id=?",(rid,)).fetchone()
-        if row!=("reserved",): raise ValueError("Only reserved runs can be abandoned")
-        db.execute("UPDATE runs SET status='abandoned',report=? WHERE id=?",(json.dumps({"review_id":rid,"status":"abandoned","coverage":"PARTIAL"}),rid))
-def main():
-    p=argparse.ArgumentParser()
-    p.add_argument("--state",required=True)
-    p.add_argument("--review",required=True)
-    p.add_argument("--confirm-workers-stopped",action="store_true")
-    a=p.parse_args()
-    if not a.confirm_workers_stopped: raise SystemExit("Stop all workers first")
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-(morning|midday|evening)",a.review): raise SystemExit("Invalid review")
-    state=pathlib.Path(a.state).resolve()
-    if state.is_relative_to(pathlib.Path(__file__).resolve().parents[2]): raise SystemExit("Private state required")
-    with sqlite3.connect((state/"runtime.sqlite").as_uri()+"?mode=rw",uri=True) as db: abandon(db,a.review)
-    print("Abandoned; reservation retained; no retry authorized")
-if __name__=="__main__": main()
+"""Offline recovery for interrupted runs. Stop every worker before use."""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import re
+import sqlite3
+
+from state_store import open_state
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+
+def abandon(db: sqlite3.Connection, review_id: str) -> None:
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        row = db.execute("SELECT status FROM runs WHERE id=?", (review_id,)).fetchone()
+        if row != ("reserved",):
+            raise ValueError("Only reserved runs can be abandoned")
+        report = {
+            "review_id": review_id,
+            "status": "abandoned",
+            "coverage": "PARTIAL",
+            "missing": ["interrupted execution"],
+            "sources": [],
+            "session_evidence": [],
+            "projects": [],
+            "provider": None,
+            "human_verification": "PENDING",
+        }
+        db.execute("UPDATE runs SET status='abandoned',report=? WHERE id=?", (json.dumps(report), review_id))
+        db.execute(
+            "UPDATE run_attempts SET status='abandoned',error='operator_abandoned' "
+            "WHERE review_id=? AND status='reserved'",
+            (review_id,),
+        )
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--state", required=True)
+    parser.add_argument("--review", required=True)
+    parser.add_argument("--confirm-workers-stopped", action="store_true")
+    args = parser.parse_args()
+    if not args.confirm_workers_stopped:
+        parser.error("Stop all workers first")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-(morning|midday|evening)", args.review):
+        parser.error("Invalid review")
+    db = open_state(args.state, root=ROOT, create=False)
+    try:
+        abandon(db, args.review)
+    finally:
+        db.close()
+    print("Abandoned; spend retained; retry explicitly with runtime.py --retry after inspection")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

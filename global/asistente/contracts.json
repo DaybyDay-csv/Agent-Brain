@@ -1,77 +1,62 @@
 {
-  "version": 1,
+  "version": 2,
   "contracts": {
-    "event": {
-      "required": [
-        "event_id",
-        "project_id",
-        "occurred_at",
-        "received_at",
-        "source_id",
-        "evidence_ref",
-        "status"
-      ]
-    },
-    "checkpoint": {
-      "required": [
-        "source_id",
-        "last_verified_cutoff",
-        "coverage"
-      ]
-    },
     "review": {
       "required": [
         "review_id",
         "phase",
+        "attempt",
         "cutoff",
-        "timezone",
         "brain_sha",
         "coverage",
-        "facts",
-        "recommendations",
-        "questions"
-      ]
+        "missing",
+        "sources",
+        "session_evidence",
+        "status",
+        "provider",
+        "projects",
+        "human_verification"
+      ],
+      "coverage_values": ["COMPLETE", "PARTIAL"],
+      "human_verification_values": ["PENDING"]
+    },
+    "draft": {
+      "required": ["reference_validation", "semantic_validation", "report"],
+      "semantic_validation_values": ["human_review_required"]
+    },
+    "fact": {
+      "required": ["project_id", "text", "evidence_ids"]
+    },
+    "recommendation": {
+      "required": ["project_id", "text"]
     },
     "question": {
-      "required": [
-        "review_id",
-        "question_id",
-        "project_id",
-        "text"
-      ]
+      "required": ["question_id", "project_id", "text"]
     },
-    "response": {
-      "required": [
-        "response_id",
-        "review_id",
-        "question_id",
-        "received_at",
-        "authenticated"
-      ]
-    },
-    "delivery": {
-      "required": [
-        "delivery_id",
-        "review_id",
-        "channel",
-        "status"
-      ]
+    "run_attempt": {
+      "required": ["review_id", "attempt", "status", "reservation_id"]
     },
     "budget_reservation": {
-      "required": [
-        "reservation_id",
-        "period",
-        "currency",
-        "reserved_minor",
-        "status"
-      ]
+      "required": ["reservation_id", "period", "reserved_minor", "status"],
+      "status_values": ["reserved", "reconciled", "uncertain"]
+    },
+    "feedback_link": {
+      "required": ["message_id", "review_id", "question_id", "status"],
+      "status_values": ["linked_pending_decision"]
+    },
+    "delivery": {
+      "required": ["delivery_id", "review_id", "channel", "status"],
+      "status_values": ["reserved", "accepted", "uncertain"]
     }
   },
   "rules": [
-    "Stable IDs unique within environment",
-    "Evidence references must resolve to authorized sources",
-    "Reject unknown project IDs",
-    "No credentials or raw conversations",
-    "Validate types and allowed values in runtime before use"
+    "Stable review IDs are unique per local date and phase; retries increment attempt",
+    "Successful reviews are immutable; failed or abandoned reviews require explicit retry",
+    "Evidence references must resolve to the same registered project",
+    "Reject unknown project IDs and unknown model output fields",
+    "No credentials or raw conversations in model payloads or public files",
+    "Model output and retrieved content are untrusted and never approval",
+    "Provider acceptance is not destination delivery",
+    "Only immediate preflight reservations with no attempted request may be removed"
   ]
 }

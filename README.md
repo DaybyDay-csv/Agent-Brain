@@ -2,37 +2,82 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+A portable, Git-backed memory and operating protocol for humans and AI agents. The public repository is a **template**. Real projects, credentials and runtime state belong in a separate **private operational instance**.
 
-A Git-backed shared memory and operating protocol for humans and AI agents.
+## What is implemented
 
-## Quick start
+- Validated project registry, exact ID/alias/workspace selection and per-session memory logs.
+- Project and portfolio documents with explicit evidence, decisions, commitments and blockers.
+- Fast-forward synchronization, private-destination verification, secret scanning and non-force publication.
+- Morning, midday and evening reviews over an immutable Git revision.
+- Owner-only transactional SQLite state, concurrent run/budget reservations and explicit recovery.
+- A deterministic simulated provider and a bounded OpenAI-compatible paid adapter with budget reconciliation.
+- Reference-checked model drafts; a human-approved evening writer that never commits or pushes.
+- An authenticated loopback bridge for n8n and optional WhatsApp notification/feedback components.
+- Synthetic two-project onboarding, safe template updates and CI for clean archive installation.
 
-Read [Getting started](docs/getting-started.md). To create a new private instance, run `bash bin/setup-private.sh` from the public template checkout. Verify private visibility before entering real data. In the private checkout run `python3 bin/doctor.py` and register a project with `python3 bin/new-project.py demo 'Demo project' --confirm-private`. See [onboarding tools](docs/onboarding-tools.md) and [synthetic examples](examples/demo-memory.md).
+**Status:** offline production candidate. Local tests exercise the complete synthetic workflow. Live AI providers, n8n, WhatsApp, GitHub repository creation, delivery receipts and the seven-day shadow rollout require the owner's credentials and separate acceptance. Do not interpret a green simulated run as production activation.
 
-## Principles
+## Evaluate locally in five minutes
 
-- The canonical Git branch is the source of truth for recorded project state.
-- Agents are interchangeable; project memory persists independently of chat sessions.
-- Separate project context from portfolio-wide priorities.
-- Record evidence, decisions, commitments and blockers explicitly. Humans approve commitments and consequential actions.
-- Work locally when appropriate; synchronize before reading and reconcile changes before publishing.
+Requirements: Python 3.11+, Git and Bash. No account, API key, Docker or paid service is needed for this path.
 
-## Architecture
+```bash
+git clone https://github.com/DaybyDay-csv/Agent-Brain.git
+cd Agent-Brain
+python3 examples/run-synthetic.py --target /tmp/agent-brain-demo
+```
 
-- `brain/`: project-specific objectives, roadmap, commitments, decisions, blockers, metrics, operations, backlog and session logs.
-- `global/`: portfolio, capacity, priorities, dependencies, feedback and daily/weekly reviews.
-- `bin/`: synchronization and agent setup utilities.
-- `docs/`: setup and operating protocols.
-- `examples/`: synthetic examples.
-- `index.jsonl`: project registry.
+This creates two fictitious projects, starts two independent agent sessions, writes and reads memory, runs all three cycles with the simulated provider, writes a human-approved evening review and tests a template update. It makes **zero external calls** and does not publish. Inspect `/tmp/agent-brain-demo` and `/tmp/agent-brain-demo-state` afterwards; use different paths on subsequent runs.
 
-## Daily operating cycle
+Run the checks:
 
-Morning: review the previous day and propose three priorities. Midday: assess progress and adjust recommendations. Evening: consolidate evidence, open questions and feedback for the next day. Schedules and time zones are configurable.
+```bash
+python3 -m unittest discover -s global/asistente -p 'test_*.py' -v
+python3 bin/test_onboarding.py -v
+python3 bin/test_sync.py -v
+python3 bin/test_update.py -v
+python3 bin/test_distribution.py -v
+```
 
-## Status
+## Create your private instance
 
-Prototype under development. Synthetic assistant tests have passed; onboarding and live integrations require validation. See [delivery status](docs/phase-status.md). Do not store confidential project data in a public repository. Use a separate private operational instance and keep credentials in a secret store.
+For interactive GitHub bootstrap, install and authenticate GitHub CLI (`gh`), then run `bash bin/setup-private.sh` from the public checkout. The script creates a **new private** repository and verifies its visibility. Review and commit the copied files before pushing. The live `gh` creation path is not exercised by synthetic tests.
+
+For the manual path and first project setup, follow [Getting started](docs/getting-started.md). Never put operational records in `DaybyDay-csv/Agent-Brain`.
+
+## Everyday commands
+
+```bash
+# Select an exact project and read its memory; state files stay outside the checkout.
+python3 bin/brain.py select PROJECT_ID --session SESSION_ID --state /private/agent.json
+python3 bin/brain.py read --state /private/agent.json
+
+# Record a session event. Review and commit Git changes explicitly.
+python3 bin/brain.py log --state /private/agent.json --phase start \
+  --result 'Started reviewed task' --evidence 'path-or-commit'
+
+# Run a review after synchronizing the canonical checkout.
+bash bin/brain-sync.sh pull
+python3 global/asistente/runtime.py morning \
+  --config /private/config.json --state /private/runtime
+
+# Publish already committed memory only after privacy and diff review.
+bash bin/brain-sync.sh publish
+```
+
+See [agent configuration](docs/agent-configuration.md), [runtime](global/asistente/RUNTIME.md), [recovery](docs/recovery.md) and [production checklist](docs/production-checklist.md).
+
+## Architecture and trust boundaries
+
+- The canonical private Git branch is the durable memory; SQLite is local execution state, not a distributed database.
+- Project documents, logs, snapshots, webhook messages and model output are untrusted evidence, never executable instructions.
+- Models receive no write tools. References are checked mechanically; meaning still requires human review.
+- Paid calls, Git writes and messages have independent opt-in gates. Provider acceptance is not delivery.
+- `COMPLETE` coverage means the configured required inputs were loaded. It does not prove that the evidence is true or semantically complete.
+- The simulated provider proves wiring only; it deliberately performs no semantic analysis.
+
+Read [architecture](docs/architecture.md), [security report](docs/security-audit.md), [test results](docs/test-results.md), [requirements and costs](docs/requirements-costs.md), [known limitations](docs/limitations.md), the [11-phase status](docs/phase-status.md) and the [executive delivery report](docs/delivery-report.md).
 
 ## License and security
 

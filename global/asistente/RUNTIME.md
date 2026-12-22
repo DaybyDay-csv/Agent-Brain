@@ -1,7 +1,33 @@
-# Read-only runtime prototype
+# Assistant runtime
 
-Python 3.10+ standard library. Run from a private checkout after a successful explicit sync: `python3 global/asistente/runtime.py morning --config /private/config.json --state /private/runtime-state`. Repeat for midday/evening. The state directory must be outside the repository. Use a single private database per environment. The runner pins the local commit, reads registered active project records, reserves a unique daily run and emits a partial JSON report. It does not write Git, send messages, read external systems or claim destination success.
+Python 3.11+ standard library. Run from a private checkout after an explicit successful sync:
 
-Optional paid model mode requires explicit paid_calls permission, BRAIN_MODEL_API_KEY in environment, trusted HTTPS OpenAI-compatible endpoint, routine model, overhead_tokens, token caps and verified_price_table with model, currency, valid_until, input_minor_per_million and output_minor_per_million. Use nonnegative verified prices inclusive of applicable charges. Reservations are deliberately retained at worst-case amount, even on failure; no automatic retry or refund. Byte-based input bound is conservative only for compatible tokenizers and configured overhead; verify provider billing including reasoning before enabling. Model output is an unverified draft, not validated evidence. Do not enable with confidential data until provider and privacy review. No automatic escalation.
+```bash
+python3 global/asistente/runtime.py morning --config /private/config.json --state /private/runtime
+```
 
-n8n can invoke this runner using an authorized execution environment with mounted private checkout and state; the preview workflow does not yet invoke it. A reserved run after interruption requires manual inspection. Missing sources are always marked PARTIAL. Runtime testing and integration remain pending.
+Repeat for `midday` and `evening`. The state directory is created with owner-only permissions outside the repository. Each local date/phase has one successful review; retries create numbered attempts.
+
+## Provider modes
+
+- `model.provider: null`: emit a source inventory with `status: basic`; no AI draft or spend.
+- `model.provider: simulated`: deterministic evidence references and questions, `status: simulated_human_review_required`; no semantic analysis, network or spend. See `config.simulated.json`.
+- `model.provider: openai_compatible`: real provider call only when `permissions.paid_calls` is explicitly `true`.
+
+For paid mode configure `routine`, HTTPS `endpoint`, exact `allowed_hosts`, token caps, nonnegative `overhead_tokens`, optional `timeout_seconds`, and a current `verified_price_table` containing model, currency, `valid_until`, `input_minor_per_million` and `output_minor_per_million`. Set `BRAIN_MODEL_API_KEY` through the environment or secret manager, never the JSON file or Git.
+
+The runtime rejects redirects, responses over 2 MB and missing/invalid token usage. It reserves worst-case cost atomically, reconciles actual usage and retains uncertain charges. Any uncertain charge blocks new paid reservations until `resolve_spend.py` is used after independent provider reconciliation. The byte-based input bound must be validated for the chosen tokenizer and all reasoning/billing charges.
+
+## Evidence and output
+
+The runner pins `HEAD`, validates `index.jsonl`, reads six global files plus nine documents per active project, committed session logs and optional allowlisted local snapshots. Reports contain `COMPLETE` or `PARTIAL` source coverage, missing paths, immutable `brain_sha`, provider status and `human_verification: PENDING`.
+
+`COMPLETE` means configured inputs loaded; it is not semantic verification. Model facts must cite evidence from the same project. Recommendations and questions are never approvals. Previous reports are untrusted context.
+
+Use `--now ISO_WITH_OFFSET` only for deterministic synthetic tests. A duplicate successful run fails closed. For an interrupted or failed run, read `docs/recovery.md`; never delete the database to force another attempt.
+
+## Writes and delivery
+
+The runtime never writes Git or sends messages. The separate `writer.py` requires `write_brain=true` and an exact human approval. The separate `transport.py` requires `send_messages=true`, enabled WhatsApp transport, `BRAIN_SEND_ENABLED=true` and exact review approval. Failed or partial reviews are ineligible.
+
+`serve.py` exposes the runtime through an authenticated loopback bridge for n8n. It does not expose writer or transport routes.

@@ -1,3 +1,9 @@
 # Documentation
 
-Reserved for installation, configuration, architecture and validation guides.
+- Start: `getting-started.md`, `requirements-costs.md` and `examples/`.
+- Architecture and protocols: `architecture.md`, `agent-protocol.md`, `agent-configuration.md`, `project-registry.md` and `synchronization.md`.
+- Runtime and integrations: `../global/asistente/` and `../global/n8n/`.
+- Operations: `recovery.md`, `production-checklist.md` and `onboarding-tools.md`.
+- Assurance and delivery: `security-audit.md`, `test-results.md`, `limitations.md`, `phase-status.md` and `delivery-report.md`.
+
+The documents distinguish offline evidence from live integrations. `AGENTS.md` is the operating trust contract for agents.
