@@ -11,3 +11,5 @@
 - `update-template.py`: allowlisted update preserving operational memory.
 
 Tests: `test_onboarding.py`, `test_sync.py`, `test_update.py` and `test_distribution.py`. All use synthetic local fixtures and no external service.
+
+See `../docs/release.md` for install/upgrade/uninstall and `../docs/tutorial.md` for a CLI walkthrough. Claude Code commands in `../.claude/commands/` call these tools.
