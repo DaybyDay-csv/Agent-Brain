@@ -51,6 +51,15 @@ These are long-horizon, honest actions — no artificial stars, forks, downloads
    so the project is mentioned in real discussions/docs.
 6. **Time**: `created_since` and `updated_since` are age-based; six days old scores zero.
 
+## Application status (2026-12-22)
+
+The maintainer submitted the Claude for Open Source application on 2026-12-22 under the
+discretionary path, selecting `DaybyDay-csv/Agent-Brain`. The submission was made manually by the
+maintainer in the official form; no automatic submission was performed by the agent. No response,
+tracking ID or acceptance has been recorded in this repository yet. A recurring reminder to check
+the email inbox was recorded in the private operational Brain (`global/WAITING-FOR.md` and
+`brain/DaybyDay/OPERATIONS.md`). The factual assessment above remains the baseline for follow-up.
+
 ## Recommendation
 
 **Do not submit the application now.** None of the five published thresholds is met, and the
