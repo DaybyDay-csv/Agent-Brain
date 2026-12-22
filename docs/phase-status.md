@@ -14,7 +14,7 @@ Audit date: 2026-12-17. Baseline: `145eb673d89f80c7d997dbbc2ffc5540e2961221`. St
 | 8. Three cycles, writer, feedback and transport | **Offline implemented; live activation pending** | Three-cycle E2E, approved writer, recovery, feedback links and mocked transport tests | Seven-day shadow; live WhatsApp/delivery; writer remains limited to daily evening file |
 | 9. Onboarding and synthetic example | **Offline verified** | Four onboarding tests, diagnostics and `examples/run-synthetic.py` with two projects/two agents | Live `gh repo create` path and target-host adapter validation |
 | 10. Security and supply chain | **Hardened; new CI evidence required per revision** | Baseline full-history scan run `49938521213`; security corrections in `security-audit.md`; pinned CI dependencies | New-revision CI, live TLS/network controls and human privacy review |
-| 11. Validation and delivery | **Offline candidate; production activation pending** | 59 tests plus complete synthetic journey; installation, recovery, costs, limitations and production checklist | Final per-commit CI, clean archive evidence, live gates and seven-day shadow rollout |
+| 11. Validation and delivery | **Offline candidate; production activation pending** | 61 tests plus complete synthetic journey; installation, recovery, costs, limitations and production checklist | Final per-commit CI, clean archive evidence, live gates and seven-day shadow rollout |
 
 ## Acceptance interpretation
 
@@ -26,9 +26,9 @@ The production candidate satisfies the attainable offline criteria. The followin
 
 - Baseline clean installation: GitHub Actions run [49938521092](https://github.com/DaybyDay-csv/Agent-Brain/actions/runs/49938521092), commit `145eb67`.
 - Baseline history scan: GitHub Actions run [49938521213](https://github.com/DaybyDay-csv/Agent-Brain/actions/runs/49938521213), 111 commits, no leaks reported.
-- Current local suite: 59 tests and the complete synthetic journey; details in `test-results.md`.
+- Current local suite: 61 tests and the complete synthetic journey; details in `test-results.md`.
 - Audited implementation: `dcdf2e7` (`Deliver audited offline production candidate`).
 - Clean archive installation from `dcdf2e7`: passed on 2026-12-18 with 59 tests, three basic cycles and full synthetic E2E. Raw evidence: `evidence/clean-install-2026-12-18.txt`.
-- Correction branch: `audit/production-ready`.
+- Correction branch: `audit/production-ready` (merged into `main` on 2026-12-22 as commit `778dd53`; Claude Code adapter rework in `de85bba`).
 - Current GitHub Actions: [workflow runs for this branch](https://github.com/DaybyDay-csv/Agent-Brain/actions?query=branch%3Aaudit%2Fproduction-ready).
 - Executive delivery report: `delivery-report.md`.

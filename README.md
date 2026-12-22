@@ -88,7 +88,7 @@ same CLI; there is no Claude-only dependency.
 - `COMPLETE` coverage means the configured required inputs were loaded. It does not prove that the evidence is true or semantically complete.
 - The simulated provider proves wiring only; it deliberately performs no semantic analysis.
 
-Read [architecture](docs/architecture.md), [security report](docs/security-audit.md), [test results](docs/test-results.md), [requirements and costs](docs/requirements-costs.md), [known limitations](docs/limitations.md), the [11-phase status](docs/phase-status.md) and the [executive delivery report](docs/delivery-report.md).
+Read [architecture](docs/architecture.md), [security report](docs/security-audit.md), [test results](docs/test-results.md), [requirements and costs](docs/requirements-costs.md), [known limitations](docs/limitations.md), the [11-phase status](docs/phase-status.md) and the [executive delivery report](docs/delivery-report.md). See also the [tutorial](docs/tutorial.md), [demo](docs/demo.md), [release guide](docs/release.md), [benchmarks](benchmarks/README.md), [contribution guide](CONTRIBUTING.md), [skills audit](docs/skills.md), [community material](docs/community.md), [distribution decision](docs/distribution.md) and [eligibility assessment](docs/eligibility.md).
 
 ## License and security
 

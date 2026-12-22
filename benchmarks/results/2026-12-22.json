@@ -1,0 +1,349 @@
+{
+  "generated_at_utc": "2026-12-22T10:47:21Z",
+  "repetitions": 5,
+  "projects": 5,
+  "target_project": "bench-3",
+  "decision": "DEC-3-001",
+  "price_per_million_assumption_usd": 3.0,
+  "summary": {
+    "project_recovery": {
+      "with_agent_brain": {
+        "success_rate": 1.0,
+        "bytes": {
+          "runs": 5,
+          "median": 895,
+          "mean": 895,
+          "min": 895,
+          "max": 895
+        },
+        "elapsed_s": {
+          "runs": 5,
+          "median": 0.6194681540073361,
+          "mean": 0.6970636548066977,
+          "min": 0.48281738502555527,
+          "max": 1.2570538540021516
+        },
+        "estimated_tokens_bytes_per_4": 224,
+        "estimated_cost_usd_at_price": 0.000672
+      },
+      "without_agent_brain": {
+        "success_rate": 1.0,
+        "bytes": {
+          "runs": 5,
+          "median": 1162,
+          "mean": 1162,
+          "min": 1162,
+          "max": 1162
+        },
+        "elapsed_s": {
+          "runs": 5,
+          "median": 0.004069450980750844,
+          "mean": 0.004050680197542534,
+          "min": 0.0022498090111184865,
+          "max": 0.006146943982457742
+        },
+        "estimated_tokens_bytes_per_4": 290,
+        "estimated_cost_usd_at_price": 0.00087
+      }
+    },
+    "session_resume": {
+      "with_agent_brain": {
+        "success_rate": 1.0,
+        "bytes": {
+          "runs": 5,
+          "median": 895,
+          "mean": 895,
+          "min": 895,
+          "max": 895
+        },
+        "elapsed_s": {
+          "runs": 5,
+          "median": 0.26662549399770796,
+          "mean": 0.36324678899836726,
+          "min": 0.2300252559944056,
+          "max": 0.709279422997497
+        },
+        "estimated_tokens_bytes_per_4": 224,
+        "estimated_cost_usd_at_price": 0.000672
+      },
+      "without_agent_brain": {
+        "success_rate": 1.0,
+        "bytes": {
+          "runs": 5,
+          "median": 1162,
+          "mean": 1162,
+          "min": 1162,
+          "max": 1162
+        },
+        "elapsed_s": {
+          "runs": 5,
+          "median": 0.003046516008907929,
+          "mean": 0.0030110216001048686,
+          "min": 0.0016185379936359823,
+          "max": 0.005061439995188266
+        },
+        "estimated_tokens_bytes_per_4": 290,
+        "estimated_cost_usd_at_price": 0.00087
+      }
+    },
+    "logging": {
+      "with_agent_brain": {
+        "success_rate": 1.0,
+        "median_elapsed_s": 1.4664182660053484
+      },
+      "without_agent_brain": {
+        "success_rate": 1.0,
+        "median_elapsed_s": 0.00144282600376755
+      }
+    },
+    "duplicate_cycle_guard": {
+      "with_agent_brain": {
+        "blocked_rate": 1.0,
+        "first_run_ok": true
+      },
+      "without_agent_brain": {
+        "blocked_rate": 0.0,
+        "recorded_runs_per_rep": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "raw": {
+    "with_project_recovery": [
+      {
+        "elapsed_s": 0.6348518389859237,
+        "bytes": 895,
+        "success": true,
+        "selected": "bench-3",
+        "select_stdout_bytes": 213
+      },
+      {
+        "elapsed_s": 0.6194681540073361,
+        "bytes": 895,
+        "success": true,
+        "selected": "bench-3",
+        "select_stdout_bytes": 213
+      },
+      {
+        "elapsed_s": 1.2570538540021516,
+        "bytes": 895,
+        "success": true,
+        "selected": "bench-3",
+        "select_stdout_bytes": 213
+      },
+      {
+        "elapsed_s": 0.491127042012522,
+        "bytes": 895,
+        "success": true,
+        "selected": "bench-3",
+        "select_stdout_bytes": 213
+      },
+      {
+        "elapsed_s": 0.48281738502555527,
+        "bytes": 895,
+        "success": true,
+        "selected": "bench-3",
+        "select_stdout_bytes": 213
+      }
+    ],
+    "without_project_recovery": [
+      {
+        "elapsed_s": 0.0030215730075724423,
+        "bytes": 1162,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.004765624005813152,
+        "bytes": 1162,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.006146943982457742,
+        "bytes": 1162,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.004069450980750844,
+        "bytes": 1162,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.0022498090111184865,
+        "bytes": 1162,
+        "success": true
+      }
+    ],
+    "with_session_resume": [
+      {
+        "elapsed_s": 0.26662549399770796,
+        "bytes": 895,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.34843638198799454,
+        "bytes": 895,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.709279422997497,
+        "bytes": 895,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.2618673900142312,
+        "bytes": 895,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.2300252559944056,
+        "bytes": 895,
+        "success": true
+      }
+    ],
+    "without_session_resume": [
+      {
+        "elapsed_s": 0.003123294998658821,
+        "bytes": 1162,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.005061439995188266,
+        "bytes": 1162,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.003046516008907929,
+        "bytes": 1162,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.0022053190041333437,
+        "bytes": 1162,
+        "success": true
+      },
+      {
+        "elapsed_s": 0.0016185379936359823,
+        "bytes": 1162,
+        "success": true
+      }
+    ],
+    "with_logging": [
+      {
+        "elapsed_s": 1.686168671993073,
+        "success": true,
+        "log_files": 2
+      },
+      {
+        "elapsed_s": 1.4664182660053484,
+        "success": true,
+        "log_files": 2
+      },
+      {
+        "elapsed_s": 2.847944183013169,
+        "success": true,
+        "log_files": 2
+      },
+      {
+        "elapsed_s": 1.4155560999934096,
+        "success": true,
+        "log_files": 2
+      },
+      {
+        "elapsed_s": 1.4295344990096055,
+        "success": true,
+        "log_files": 2
+      }
+    ],
+    "without_logging": [
+      {
+        "elapsed_s": 0.0008584750175941736,
+        "success": true,
+        "log_files": 1
+      },
+      {
+        "elapsed_s": 0.002139191987225786,
+        "success": true,
+        "log_files": 1
+      },
+      {
+        "elapsed_s": 0.0015507059870287776,
+        "success": true,
+        "log_files": 1
+      },
+      {
+        "elapsed_s": 0.0014410050061997026,
+        "success": true,
+        "log_files": 1
+      },
+      {
+        "elapsed_s": 0.00144282600376755,
+        "success": true,
+        "log_files": 1
+      }
+    ],
+    "with_duplicate_cycle": [
+      {
+        "elapsed_s": 8.467184203007491,
+        "first_ok": true,
+        "duplicate_blocked": true
+      },
+      {
+        "elapsed_s": 10.286329255002784,
+        "first_ok": true,
+        "duplicate_blocked": true
+      },
+      {
+        "elapsed_s": 13.433553884999128,
+        "first_ok": true,
+        "duplicate_blocked": true
+      },
+      {
+        "elapsed_s": 8.14671277499292,
+        "first_ok": true,
+        "duplicate_blocked": true
+      },
+      {
+        "elapsed_s": 7.404123776010238,
+        "first_ok": true,
+        "duplicate_blocked": true
+      }
+    ],
+    "without_duplicate_cycle": [
+      {
+        "elapsed_s": 0.2629482280171942,
+        "first_ok": true,
+        "duplicate_blocked": false,
+        "recorded_runs": 2
+      },
+      {
+        "elapsed_s": 0.3670365770231001,
+        "first_ok": true,
+        "duplicate_blocked": false,
+        "recorded_runs": 2
+      },
+      {
+        "elapsed_s": 0.20647927199024707,
+        "first_ok": true,
+        "duplicate_blocked": false,
+        "recorded_runs": 2
+      },
+      {
+        "elapsed_s": 0.19503226500819437,
+        "first_ok": true,
+        "duplicate_blocked": false,
+        "recorded_runs": 2
+      },
+      {
+        "elapsed_s": 0.2760596199950669,
+        "first_ok": true,
+        "duplicate_blocked": false,
+        "recorded_runs": 2
+      }
+    ]
+  }
+}

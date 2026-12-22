@@ -8,7 +8,7 @@ The original checkout passed 11 assistant tests and one onboarding test locally.
 
 ## Current offline suite
 
-The expanded suite contains **59 tests**:
+The expanded suite contains **61 tests** (59 at the 2026-12-18 audit plus 2 Claude Code adapter/guard tests added on 2026-12-22):
 
 | Suite | Tests | What is actually exercised |
 |---|---:|---|
@@ -16,7 +16,7 @@ The expanded suite contains **59 tests**:
 | `bin/test_onboarding.py` | 4 | Registration, diagnostics, two-agent selection/read/write, ambiguity/conflict/path guards |
 | `bin/test_sync.py` | 5 | Local bare-remote pull/publish, private/public visibility, scan failure, divergence and dirty preservation |
 | `bin/test_update.py` | 3 | Dry-run/apply, memory preservation, operational-source/dirty rejection, symlink and artifact guards |
-| `bin/test_distribution.py` | 4 | Public structure, inactive connected n8n workflows, safe configs and current contracts |
+| `bin/test_distribution.py` | 6 | Public structure, inactive connected n8n workflows, safe configs, current contracts, Claude Code adapter structure and Bash force-push guard |
 
 Commands:
 
@@ -31,7 +31,7 @@ for file in bin/*.sh; do bash -n "$file"; done
 
 Local audit environment: macOS, Python 3.14.6, Git 2.50.1 and Bash 3.2.57. CI additionally targets Python 3.11 and 3.13.
 
-Raw evidence: `evidence/local-tests-2026-12-18.txt` (59 passing tests, shell syntax and diff checks) and `evidence/synthetic-e2e-2026-12-18.json` (complete synthetic journey, zero external calls).
+Raw evidence: `evidence/local-tests-2026-12-18.txt` (59 passing tests, shell syntax and diff checks), `evidence/synthetic-e2e-2026-12-18.json` (complete synthetic journey, zero external calls) and `evidence/local-tests-2026-12-22.txt` (61 passing tests after the merge and Claude Code integration).
 
 ## End-to-end synthetic owner journey
 
@@ -68,6 +68,7 @@ Verified outcomes:
 
 - Audited implementation commit: `dcdf2e7` (`Deliver audited offline production candidate`).
 - Clean `git archive` installation from that commit: **passed** on 2026-12-18. A fresh Git repository without source history passed all 59 tests, three basic cycles and the complete synthetic journey. Raw output: `evidence/clean-install-2026-12-18.txt`.
+- Post-merge state (2026-12-22): `main` at merge `778dd53` and Claude Code rework `de85bba`; all four GitHub Actions workflows green (see `phase-status.md`). The suite now has 61 tests and runs on Python 3.11 and 3.13 in CI.
 - Current branch and GitHub Actions links: `phase-status.md`.
 
 A successful simulated or mocked test is never represented as live integration evidence. Any failed or skipped gate remains in `limitations.md` and `production-checklist.md`.

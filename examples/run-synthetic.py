@@ -115,6 +115,18 @@ def main() -> int:
                 "Etc/UTC",
             )
     commit(target, "Record two synthetic agent sessions")
+    recovered = json.loads(
+        run(target, "bin/brain.py", "read", "--state", str(state / "agent-b.json")).stdout
+    )
+    if recovered["project"]["id"] != "demo-ops" or "DEC-001" not in recovered["documents"]["decisions.md"]:
+        raise RuntimeError("Second agent did not recover project memory and decisions")
+    operations = target / "brain/demo-ops/OPERATIONS.md"
+    operations.write_text(
+        operations.read_text(encoding="utf-8")
+        + "\nSynthetic agent-b follow-up: checklist reviewed locally. No external action.\n",
+        encoding="utf-8",
+    )
+    commit(target, "Agent B continues from recovered context")
     config = state / "config.json"
     data = json.loads((target / "global/asistente/config.simulated.json").read_text())
     data["permissions"]["write_brain"] = True
@@ -169,6 +181,14 @@ def main() -> int:
                 "state": str(state),
                 "projects": [project[0] for project in projects],
                 "agent_selections": selections,
+                "agent_b_recovered": {
+                    "project": recovered["project"]["id"],
+                    "decision": "DEC-001",
+                    "continuation_commit": "Agent B continues from recovered context",
+                },
+                "git_trace": subprocess.check_output(
+                    ["git", "-C", str(target), "log", "--oneline"], text=True
+                ).strip().splitlines(),
                 "reviews": reports,
                 "writer": "global/DAILY/2026-01-01.md",
                 "update": json.loads(updated.stdout),

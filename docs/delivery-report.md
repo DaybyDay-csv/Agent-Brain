@@ -24,7 +24,7 @@ Baseline evidence: clean-install run `49938521092` and full-history Gitleaks run
 
 ## Verifiable results
 
-- **59/59 offline tests passed** locally and again from a clean `git archive` installation.
+- **59/59 offline tests passed** locally and again from a clean `git archive` installation at audit time; the merged distribution now carries **61 tests** (two Claude Code adapter/guard tests added).
 - Three basic cycles passed from the clean archive.
 - Complete two-project/two-agent simulated journey passed with zero external calls.
 - Real local concurrency, SQLite and loopback HTTP behavior was executed. Paid provider and WhatsApp calls were mocked; `gh` visibility and Gitleaks executables were simulated only in local Git tests.

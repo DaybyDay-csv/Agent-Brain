@@ -1,0 +1,32 @@
+name: Feature or improvement
+description: Suggest an improvement consistent with Agent-Brain's scope and trust boundaries
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What workflow is hard or missing today? Who benefits?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behavior, CLI or document change. Note alternatives considered.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Security and privacy impact
+      description: Does it change permissions, network calls, storage or public/private boundaries?
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: How could it be tested offline?
+      description: Describe the synthetic fixture or test that would prove it works.
+    validations:
+      required: true

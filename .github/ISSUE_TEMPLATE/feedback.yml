@@ -1,0 +1,31 @@
+name: Usage feedback
+description: Share how you tried Agent-Brain and what helped or blocked you
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: path
+    attributes:
+      label: What did you run?
+      options:
+        - Synthetic demo (examples/run-synthetic.py)
+        - Unit / integration tests
+        - Private operational instance
+        - Claude Code / ZCode / OpenCode adapter
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: helpful
+    attributes:
+      label: What worked or helped?
+  - type: textarea
+    id: friction
+    attributes:
+      label: What was confusing or blocked you?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context (no private data)
+      description: Host, Python version, model/agent used. Never include secrets or real project records.

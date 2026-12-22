@@ -1,0 +1,49 @@
+Agent-Brain local verification — 2026-12-22 (post-merge, Python 3.14.6, Git 2.50.1)
+
+## global/asistente test suite
+Ran 43 tests in 86.940s
+
+OK
+Provider accepted notification; delivery not confirmed
+
+## bin/test_onboarding.py
+----------------------------------------------------------------------
+Ran 4 tests in 6.586s
+
+OK
+
+## bin/test_sync.py
+----------------------------------------------------------------------
+Ran 5 tests in 15.477s
+
+OK
+
+## bin/test_update.py
+----------------------------------------------------------------------
+Ran 3 tests in 2.736s
+
+OK
+
+## bin/test_distribution.py
+----------------------------------------------------------------------
+Ran 6 tests in 0.595s
+
+OK
+
+## shell syntax
+ok bin/brain-sync.sh
+ok bin/install-git-hooks.sh
+ok bin/install-mac-sync.sh
+ok bin/install-zcode-command.sh
+ok bin/setup-private.sh
+ok bin/snapshot-and-push.sh
+ok .githooks/post-merge
+ok .githooks/pre-commit
+
+## synthetic demo
+projects: ['demo-studio', 'demo-ops']
+agent_selections: {'agent-a': 'demo-studio', 'agent-b': 'demo-ops'}
+agent_b_recovered: {'project': 'demo-ops', 'decision': 'DEC-001', 'continuation_commit': 'Agent B continues from recovered context'}
+reviews: {'morning': 'simulated_human_review_required', 'midday': 'simulated_human_review_required', 'evening': 'simulated_human_review_required'}
+external_calls: 0 published: False
+git_trace_commits: 7
