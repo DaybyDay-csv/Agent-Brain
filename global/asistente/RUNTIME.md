@@ -31,3 +31,7 @@ Use `--now ISO_WITH_OFFSET` only for deterministic synthetic tests. A duplicate 
 The runtime never writes Git or sends messages. The separate `writer.py` requires `write_brain=true` and an exact human approval. The separate `transport.py` requires `send_messages=true`, enabled WhatsApp transport, `BRAIN_SEND_ENABLED=true` and exact review approval. Failed or partial reviews are ineligible.
 
 `serve.py` exposes the runtime through an authenticated loopback bridge for n8n. It does not expose writer or transport routes.
+
+## Verification
+
+Offline verification record for the 0.2.0 distribution: `../../docs/test-results.md` and `../../docs/evidence/local-tests-2026-12-22.txt`. Run `python3 -m unittest discover -s global/asistente -p 'test_*.py' -v` for the current suite.

@@ -29,4 +29,6 @@
 - Local Git configuration, the host, trusted prompts and operator-approved config are trusted inputs. A compromised host or malicious configuration is outside the threat model's protection.
 - The loopback bridge is not an internet-ready server. Containers and remote n8n require a separately secured TLS/network deployment.
 - Seven-day shadow operation and staged production cutover remain pending. The repository is an offline production candidate, not a certified live deployment.
-- No `LICENSE` file is currently provided. The owner must choose the distribution license before relying on reuse/redistribution rights.
+- The public distribution is MIT-licensed (`LICENSE`). The owner remains responsible for the terms and handling of any private operational instance and for third-party data it may contain.
+- Claude Code commands, skills and hooks are validated structurally by `bin/test_distribution.py` (including the Bash force-push guard); live loading and hook execution must be confirmed in the target Claude Code version. Other hosts require analogous verification.
+- The benchmark measures deterministic retrieval bytes and structural guards on a small synthetic fixture; it does not measure live model tokens, cost or agent behavior (see `benchmarks/README.md`).

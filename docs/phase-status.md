@@ -30,5 +30,12 @@ The production candidate satisfies the attainable offline criteria. The followin
 - Audited implementation: `dcdf2e7` (`Deliver audited offline production candidate`).
 - Clean archive installation from `dcdf2e7`: passed on 2026-12-18 with 59 tests, three basic cycles and full synthetic E2E. Raw evidence: `evidence/clean-install-2026-12-18.txt`.
 - Correction branch: `audit/production-ready` (merged into `main` on 2026-12-22 as commit `778dd53`; Claude Code adapter rework in `de85bba`).
-- Current GitHub Actions: [workflow runs for this branch](https://github.com/DaybyDay-csv/Agent-Brain/actions?query=branch%3Aaudit%2Fproduction-ready).
+- Post-merge verification on `main` (2026-12-22, commit `6ff8e14`):
+  - Assistant tests: run [51038742161](https://github.com/DaybyDay-csv/Agent-Brain/actions/runs/51038742161) — success (Python 3.11 + 3.13).
+  - Onboarding tests: run [51038742051](https://github.com/DaybyDay-csv/Agent-Brain/actions/runs/51038742051) — success.
+  - Clean installation: run [51038742123](https://github.com/DaybyDay-csv/Agent-Brain/actions/runs/51038742123) — success.
+  - Distribution security: run [51038742233](https://github.com/DaybyDay-csv/Agent-Brain/actions/runs/51038742233) — success.
+  - Local evidence record: `evidence/local-tests-2026-12-22.txt` (61 tests plus synthetic demo).
+  - Claude Code adapter (commands, skill, hooks) added in `de85bba`; release/benchmark/community deliverables in `8a66140`.
+- Current GitHub Actions: [workflow runs for main](https://github.com/DaybyDay-csv/Agent-Brain/actions?query=branch%3Amain).
 - Executive delivery report: `delivery-report.md`.
