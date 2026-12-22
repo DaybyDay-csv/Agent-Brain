@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import pathlib
 import subprocess
+import sys
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -52,6 +53,53 @@ class DistributionTests(unittest.TestCase):
             self.assertFalse(config["permissions"]["send_messages"])
             self.assertFalse(config["transport"]["enabled"])
             self.assertFalse(config["external_snapshots"]["enabled"])
+
+    def test_claude_code_adapter_is_well_formed(self):
+        settings = json.loads((ROOT / ".claude/settings.json").read_text())
+        for event in ("SessionStart", "PreToolUse"):
+            groups = settings["hooks"][event]
+            self.assertTrue(groups, event)
+            for group in groups:
+                for hook in group["hooks"]:
+                    marker = "$CLAUDE_PROJECT_DIR/.claude/"
+                    self.assertIn(marker, hook["command"])
+                    relative = hook["command"].split(marker, 1)[1].rstrip('"')
+                    self.assertTrue((ROOT / ".claude" / relative).is_file(), relative)
+        commands = sorted((ROOT / ".claude/commands").glob("brain-*.md"))
+        self.assertGreaterEqual(len(commands), 10)
+        for path in commands:
+            text = path.read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("---\n"), path.name)
+            self.assertIn("\ndescription:", text, path.name)
+        skill = ROOT / ".claude/skills/agent-brain/SKILL.md"
+        self.assertIn("\nname: agent-brain\n", skill.read_text(encoding="utf-8"))
+        for relative in (
+            ".githooks/pre-commit",
+            ".githooks/post-merge",
+            "bin/install-git-hooks.sh",
+            "CLAUDE.md",
+            "docs/claude-code.md",
+        ):
+            self.assertTrue((ROOT / relative).is_file(), relative)
+
+    def test_claude_bash_guard_blocks_force_push(self):
+        guard = ROOT / ".claude/hooks/guard-bash.py"
+        def check(command):
+            return subprocess.run(
+                [sys.executable, str(guard)],
+                input=json.dumps({"tool_input": {"command": command}}),
+                capture_output=True,
+                text=True,
+            ).returncode
+        self.assertEqual(check("git push origin main"), 0)
+        for command in (
+            "git push --force origin main",
+            "git push -f origin main",
+            "git push --force-with-lease origin main",
+            "git push --mirror origin",
+            "git filter-branch --tree-filter true HEAD",
+        ):
+            self.assertEqual(check(command), 2, command)
 
     def test_contracts_and_delivery_tasks_are_current(self):
         contracts = json.loads((ROOT / "global/asistente/contracts.json").read_text())

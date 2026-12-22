@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Local pre-commit checks for Agent-Brain. Enable with: bash bin/install-git-hooks.sh
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+cd "$root"
+
+if command -v gitleaks >/dev/null 2>&1; then
+  echo "Running gitleaks..."
+  if ! gitleaks git --redact --no-banner --log-opts="--all" . >/dev/null 2>&1; then
+    if ! gitleaks dir --redact --no-banner . >/dev/null 2>&1; then
+      echo "gitleaks reported potential secrets; review the output and fix before committing." >&2
+      exit 1
+    fi
+  fi
+else
+  echo "gitleaks not installed; skipping secret scan (recommended: gitleaks v8)." >&2
+fi
+
+for f in bin/*.sh .githooks/*; do
+  [ -f "$f" ] || continue
+  bash -n "$f" || { echo "Syntax error in $f" >&2; exit 1; }
+done
+
+python3 - <<'PY'
+import ast
+import pathlib
+
+errors = []
+for folder in ("bin", "global/asistente", "examples", ".claude/hooks"):
+    for path in sorted(pathlib.Path(folder).glob("*.py")):
+        try:
+            ast.parse(path.read_text(encoding="utf-8"))
+        except SyntaxError as exc:
+            errors.append(f"{path}: {exc}")
+if errors:
+    raise SystemExit("\n".join(errors))
+print("python syntax: ok")
+PY

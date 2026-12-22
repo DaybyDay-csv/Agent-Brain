@@ -68,6 +68,17 @@ bash bin/brain-sync.sh publish
 
 See [agent configuration](docs/agent-configuration.md), [runtime](global/asistente/RUNTIME.md), [recovery](docs/recovery.md) and [production checklist](docs/production-checklist.md).
 
+## Claude Code integration
+
+`CLAUDE.md` gives Claude Code a concise project brief. Ten slash commands live in
+`.claude/commands/` (`/brain-select`, `/brain-read`, `/brain-log`, `/brain-doctor`,
+`/brain-cycle`, `/brain-sync`, `/brain-new-project`, `/brain-setup-private`, `/brain-demo`,
+`/brain-test`), an `agent-brain` skill in `.claude/skills/`, and two hooks in
+`.claude/settings.json`: session-start orientation and a Bash guard against force pushes or
+history rewriting. Enable local git hooks with `bash bin/install-git-hooks.sh`. See
+[Claude Code integration](docs/claude-code.md). Other agents keep using `AGENTS.md` and the
+same CLI; there is no Claude-only dependency.
+
 ## Architecture and trust boundaries
 
 - The canonical private Git branch is the durable memory; SQLite is local execution state, not a distributed database.

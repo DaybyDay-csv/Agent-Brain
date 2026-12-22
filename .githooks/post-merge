@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Remind the operator to validate the checkout after pulls/merges.
+set -euo pipefail
+echo "Agent-Brain post-merge: run 'python3 bin/doctor.py' to verify the registry and template."
+echo "If projects were added, update global/PORTFOLIO.md and commit explicitly."

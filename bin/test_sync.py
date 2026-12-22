@@ -26,7 +26,7 @@ class SyncTests(unittest.TestCase):
         self.git(self.root, "init", "-b", "main")
         (self.root / "memory.md").write_text("synthetic base\n")
         self.commit(self.root, "base")
-        self.git(self.base, "init", "--bare", str(self.bare))
+        self.git(self.base, "init", "--bare", "-b", "main", str(self.bare))
         self.git(self.root, "remote", "add", "origin", str(self.bare))
         self.git(self.root, "push", "-u", "origin", "main")
         (self.tools / "gh").write_text("#!/bin/bash\nprintf '%s\\n' \"${FAKE_VISIBILITY:-PRIVATE}\"\n")

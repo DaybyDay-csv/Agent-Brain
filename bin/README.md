@@ -7,6 +7,7 @@
 - `brain-sync.sh`: pull/status/publish with private-destination and scan guards.
 - `setup-private.sh`: interactive new private GitHub bootstrap using authenticated `gh`.
 - `install-zcode-command.sh` / `install-mac-sync.sh`: optional host adapters.
+- `install-git-hooks.sh`: enable the tracked `.githooks/` checks in this checkout (`core.hooksPath`).
 - `update-template.py`: allowlisted update preserving operational memory.
 
 Tests: `test_onboarding.py`, `test_sync.py`, `test_update.py` and `test_distribution.py`. All use synthetic local fixtures and no external service.
