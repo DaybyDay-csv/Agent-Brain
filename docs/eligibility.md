@@ -17,21 +17,23 @@ is granted to accepted applicants; eligibility is decided by Anthropic.
 | 2. Core contributor | Listed committer/maintainer of a recognized foundation or language project | Not a maintainer of CPython, Rust, Node.js TSC, Apache PMC, CNCF, Kubernetes, Linux, Django, Rails or similar | No | GitHub account profile and public history |
 | 3. Active contributor | ≥100 PRs merged into repos you do not own in the last 12 months | 0 merged PRs into external repositories | No | `gh search prs --author=DaybyDay-csv --merged` returns only own repositories |
 | 4. Community builder | One repo with ≥20 unique external contributors with merged PRs in the last 12 months | 0 external contributors; 1 contributor total | No | `repos/DaybyDay-csv/Agent-Brain/contributors` returns only `DaybyDay-csv` |
-| 5. Critical infrastructure | OpenSSF criticality score ≥ 0.4 | **0.13095** (partial: `-depsdev-disable`, no deps.dev signals) | No | Criticality Score dev build from `ossf/criticality_score` source, run 2026-12-22 |
+| 5. Critical infrastructure | OpenSSF criticality score ≥ 0.4 | **0.14768** (partial: `-depsdev-disable`, no deps.dev signals; 0.13095 before the v0.2.0 release the same day) | No | Criticality Score dev build from `ossf/criticality_score` source, run 2026-12-22 |
 | Discretionary | Maintainer of something the ecosystem quietly depends on | Project created 2026-12-16, public for 6 days, 0 stars/forks/dependents | Not plausible yet | Repo API metadata |
 | General | Open source license | MIT License | Yes | `LICENSE` |
 
 ## Account and repository facts (2026-12-22)
 
 - GitHub account `DaybyDay-csv`: created 2026-03-23, 16 public repositories, 0 followers.
-- `DaybyDay-csv/Agent-Brain`: created 2026-12-16, MIT, Python, 0 stars, 0 forks, 0 open issues,
-  1 contributor, 126 contributions, 1 release (`v0.1.0`; `v0.2.0` published 2026-12-22).
-- OpenSSF Criticality Score details (partial run, `-depsdev-disable`):
-  `default_score 0.13095`; legacy metrics: `contributor_count 1`, `commit_frequency 2.27`,
-  `created_since 0`, `recent_release_count 0`, `updated_issues_count 1`, `org_count 0`,
-  `github_mention_count 0`, `issue_comment_frequency 0`, `closed_issues_count 0`,
-  `updated_since 0`.
-- Distance to 0.4 threshold: **-0.26905**.
+- `DaybyDay-csv/Agent-Brain`: created 2026-12-16, MIT, Python, 0 stars, 0 forks, 1 contributor,
+  releases `v0.1.0` and `v0.2.0` (both 2026-12-22), 3 open `good first issue` issues and 1 closed
+  issue.
+- OpenSSF Criticality Score details (partial run, `-depsdev-disable`, after v0.2.0):
+  `default_score 0.14768`; legacy metrics: `contributor_count 1`, `commit_frequency 2.48`,
+  `created_since 0`, `recent_release_count 2`, `updated_issues_count 0`, `org_count 0`,
+  `github_mention_count 0`, `issue_comment_frequency 0`, `closed_issues_count 1`,
+  `updated_since 0`. An earlier run the same day (before the release) scored `0.13095` with
+  `recent_release_count 0`, `commit_frequency 2.27` and `closed_issues_count 0`.
+- Distance to 0.4 threshold: **-0.25232**.
 
 ## Legitimate actions that would improve criticality and adoption
 
