@@ -110,6 +110,36 @@ def select(args: argparse.Namespace) -> dict[str, Any]:
     return {"announcement": f"Brain: {project['name']}", **data}
 
 
+def list_projects(args: argparse.Namespace) -> None:
+    projects = [
+        {
+            "id": entry["id"],
+            "name": entry["name"],
+            "path": entry["path"],
+            "status": entry["status"],
+            "aliases": entry.get("aliases", []),
+            "workspace_keys": entry.get("workspace_keys", []),
+        }
+        for entry in sorted(entries(), key=lambda entry: entry["id"])
+    ]
+    if args.json:
+        print(json.dumps(projects, ensure_ascii=False))
+    else:
+        for project in projects:
+            print(
+                "\t".join(
+                    (
+                        project["id"],
+                        project["name"],
+                        project["path"],
+                        project["status"],
+                        ",".join(project["aliases"]),
+                        ",".join(project["workspace_keys"]),
+                    )
+                )
+            )
+
+
 def read_project(args: argparse.Namespace) -> dict[str, Any]:
     selected = load_selection(selection_path(args.state))
     project = resolve(entries(), selected["currentProject"])
@@ -180,6 +210,9 @@ def main(argv: list[str] | None = None) -> int:
     select_parser.add_argument("--session", required=True)
     select_parser.add_argument("--state", required=True)
     select_parser.set_defaults(function=select)
+    list_parser = commands.add_parser("list")
+    list_parser.add_argument("--json", action="store_true")
+    list_parser.set_defaults(function=list_projects)
     read_parser = commands.add_parser("read")
     read_parser.add_argument("--state", required=True)
     read_parser.set_defaults(function=read_project)
@@ -196,7 +229,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         result = args.function(args)
-        print(json.dumps(result, ensure_ascii=False))
+        if result is not None:
+            print(json.dumps(result, ensure_ascii=False))
         return 0
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
         print(str(error), file=sys.stderr)

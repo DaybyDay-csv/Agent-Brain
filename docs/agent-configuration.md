@@ -8,9 +8,12 @@ Create an owner-only state directory outside the checkout:
 
 ```bash
 install -d -m 700 /private/agent-state
+python3 bin/brain.py list            # read-only table; add --json for a JSON array
 python3 bin/brain.py select PROJECT_ID --session agent-a --state /private/agent-state/a.json
 python3 bin/brain.py select --workspace-key WORKSPACE_KEY --session agent-b --state /private/agent-state/b.json
 ```
+
+`list` prints registered project metadata (`id`, `name`, `path`, `status`, `aliases`, `workspace_keys`) sorted by `id` without reading project documents or writing state; an empty registry prints nothing in text mode and `[]` with `--json`.
 
 Selection uses exact case-insensitive ID, name or alias matching, or a unique workspace key. If both selectors resolve to different projects, nothing is saved. A missing or ambiguous destination returns a non-zero exit instead of guessing.
 

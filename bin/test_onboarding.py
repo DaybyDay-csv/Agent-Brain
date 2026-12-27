@@ -127,6 +127,40 @@ class OnboardingTests(unittest.TestCase):
         (self.root / "index.jsonl").write_text("".join(json.dumps(entry) + "\n" for entry in entries))
         self.assertNotEqual(self.select(self.base / "ambiguous.json", "agent-x", "Demo Alias").returncode, 0)
 
+    def test_list_projects_text_json_empty_and_invalid(self):
+        empty_text = self.invoke("brain.py", "list")
+        self.assertEqual((empty_text.returncode, empty_text.stdout), (0, ""))
+        empty_json = self.invoke("brain.py", "list", "--json")
+        self.assertEqual(json.loads(empty_json.stdout), [])
+        entries = [
+            {"id": "zeta", "name": "Zeta", "path": "brain/zeta", "status": "paused",
+             "aliases": ["Z"], "workspace_keys": ["zeta-ws"], "content": "SENTINEL"},
+            {"id": "alpha", "name": "Alpha", "path": "brain/alpha", "status": "active"},
+        ]
+        (self.root / "index.jsonl").write_text(
+            "".join(json.dumps(entry) + "\n" for entry in entries)
+        )
+        text = self.invoke("brain.py", "list")
+        self.assertEqual(text.returncode, 0, text.stderr)
+        self.assertLess(text.stdout.index("alpha"), text.stdout.index("zeta"))
+        self.assertIn("brain/zeta\tpaused\tZ\tzeta-ws", text.stdout)
+        self.assertNotIn("SENTINEL", text.stdout)
+        listed = json.loads(self.invoke("brain.py", "list", "--json").stdout)
+        self.assertEqual(
+            listed,
+            [
+                {"id": "alpha", "name": "Alpha", "path": "brain/alpha",
+                 "status": "active", "aliases": [], "workspace_keys": []},
+                {"id": "zeta", "name": "Zeta", "path": "brain/zeta",
+                 "status": "paused", "aliases": ["Z"], "workspace_keys": ["zeta-ws"]},
+            ],
+        )
+        unknown = self.invoke("brain.py", "list", "--bogus")
+        self.assertEqual((unknown.returncode, unknown.stdout), (2, ""))
+        (self.root / "index.jsonl").write_text('{\"id\": \"bad\"}\n')
+        invalid = self.invoke("brain.py", "list", "--json")
+        self.assertEqual((invalid.returncode, invalid.stdout), (2, ""))
+
     def test_tampered_session_cannot_escape_log_directory(self):
         self.assertEqual(self.create().returncode, 0)
         state = self.base / "a.json"

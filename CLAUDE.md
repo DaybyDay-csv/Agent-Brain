@@ -20,6 +20,7 @@ python3 bin/doctor.py                # add --require-publish before publishing
 python3 examples/run-synthetic.py --target /tmp/agent-brain-demo
 
 # Project selection and session memory (state file stays outside the checkout, mode 700)
+python3 bin/brain.py list            # read-only; add --json for a JSON array
 python3 bin/brain.py select PROJECT_ID --session SESSION_ID --state /private/state/session.json
 python3 bin/brain.py select --workspace-key KEY --session SESSION_ID --state /private/state/session.json
 python3 bin/brain.py read --state /private/state/session.json
@@ -46,7 +47,7 @@ bash bin/setup-private.sh
 python3 bin/update-template.py --help
 ```
 
-There is no `--list` flag: inspect `index.jsonl` read-only to see registered projects.
+`list` is read-only: it prints registered project metadata (`id`, `name`, `path`, `status`, `aliases`, `workspace_keys`) sorted by `id`, as a tab-separated table or, with `--json`, one JSON array. It never prints project document content.
 
 ## Tests
 
@@ -63,7 +64,7 @@ python3 bin/test_distribution.py -v                                  # 4 tests
 - `AGENTS.md` — operating contract: start, work, close, trust boundaries.
 - `brain/` — `_template/` and per-project memory documents and session logs (private instance only).
 - `global/` — portfolio documents, cycle prompts (`prompts/`), daily reviews (`DAILY/`), n8n workflows (`n8n/`) and the assistant runtime (`asistente/`).
-- `bin/` — CLI tools: `brain.py` (select/read/log), `brain_registry.py`, `new-project.py`, `doctor.py`, `update-template.py`, `brain-sync.sh`, `setup-private.sh`, `install-git-hooks.sh` and their tests.
+- `bin/` — CLI tools: `brain.py` (list/select/read/log), `brain_registry.py`, `new-project.py`, `doctor.py`, `update-template.py`, `brain-sync.sh`, `setup-private.sh`, `install-git-hooks.sh` and their tests.
 - `global/asistente/` — `runtime.py` (three-cycle runner), `state_store.py`, `provider.py` (simulated + bounded OpenAI-compatible adapter), `evidence.py`, `external_sources.py`, `writer.py` (human-approved evening write), `recover.py`, `resolve_spend.py`, `reconcile.py`, `transport.py`, `serve.py` (loopback bridge), `webhook.py`, `feedback.py`, plus tests and docs.
 - `examples/` — `run-synthetic.py` and synthetic memory samples.
 - `docs/` — getting started, architecture, agent configuration, runtime docs, security audit, limitations, production checklist, delivery report, phase status.
